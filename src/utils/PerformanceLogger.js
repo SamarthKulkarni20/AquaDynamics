@@ -384,7 +384,10 @@ export class PerformanceLogger {
    * Captures current live scene/GUI state so Experiments A-E can restore it cleanly.
    */
   _saveSceneBaseline() {
+    const camMode = this.cameraManager.mode;
+    this.cameraManager.setMode('orbit');
     return {
+      camMode,
       camPos: this.cameraManager.camera.position.clone(),
       camTarget: this.cameraManager.controls.target.clone(),
       boatEnabled: this.boat ? this.boat.params.enabled : false,
@@ -394,6 +397,7 @@ export class PerformanceLogger {
       solverType: this.water.rippleParams.solverType,
       gridSize: this.water.rippleParams.gridSize,
       damping: this.water.rippleParams.damping,
+      physicsMode: this.water.rippleParams.physicsMode,
       segments: this.water.waterGeometry.segments,
       gerstnerEnabled: this.water.gerstnerWaves.globalParams.gerstnerEnabled,
       ampScale: this.water.gerstnerWaves.globalParams.amplitudeScale,
@@ -404,6 +408,7 @@ export class PerformanceLogger {
   }
 
   _restoreSceneBaseline(b) {
+    this.cameraManager.benchmarkLocked = false;
     this.cameraManager.camera.position.copy(b.camPos);
     this.cameraManager.controls.target.copy(b.camTarget);
     this.cameraManager.update();
@@ -416,7 +421,7 @@ export class PerformanceLogger {
     this.water.setRippleSolver(b.solverType);
     this.water.setRippleGridSize(b.gridSize);
     this.water.rippleParams.damping = b.damping;
-    this.water.syncRippleParams();
+    this.water.setRipplePhysics(b.physicsMode);
     this.water.setSegments(b.segments);
     const gp = this.water.gerstnerWaves.globalParams;
     gp.gerstnerEnabled = b.gerstnerEnabled;
@@ -427,6 +432,7 @@ export class PerformanceLogger {
     if (this.weather) {
       this.weather.setStormIntensity(b.stormIntensity, { refreshEnvMap: true });
     }
+    this.cameraManager.setMode(b.camMode);
   }
 
   _prepareControlledViewport() {
@@ -444,9 +450,8 @@ export class PerformanceLogger {
    * @param {number} [options.trials=3] Number of independent runs per condition (>= 3).
    */
   async runAllExperiments({ trials = 3, measureFrames = 60 } = {}) {
+    if (this.cameraManager.benchmarkLocked) throw new Error('A benchmark is already running.');
     const baseline = this._saveSceneBaseline();
-    this._prepareControlledViewport();
-
     const report = {
       timestamp: new Date().toISOString(),
       trialsPerCondition: trials,
@@ -454,7 +459,12 @@ export class PerformanceLogger {
       experiments: {},
     };
 
+    this.cameraManager.benchmarkLocked = true;
     try {
+      this.atmosphere?.suspend();
+      this.water.setRipplePhysics('Legacy');
+      report.ripplePhysics = 'Legacy';
+      this._prepareControlledViewport();
       // ---- Experiment A: Sine vs Gerstner waves ----
       const expA = [];
       this.water.setSegments(256);
@@ -656,7 +666,7 @@ export class PerformanceLogger {
       }
       report.experiments.experimentE_RippleSources = expE;
     } finally {
-      this._restoreSceneBaseline(baseline);
+      try { this._restoreSceneBaseline(baseline); } finally { this.atmosphere?.resume(); }
     }
 
     return report;

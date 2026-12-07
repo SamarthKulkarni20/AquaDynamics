@@ -7,6 +7,11 @@ uniform sampler2D uStateTex;
 uniform float uTexelSize; // 1.0 / gridSize
 uniform float uGridSize;
 uniform float uDamping;
+uniform float uPhysical;
+uniform float uR2;
+uniform float uGammaDt;
+uniform float uSpongeCells;
+uniform float uSpongeGammaDt;
 
 varying vec2 vUv;
 
@@ -31,7 +36,15 @@ void main() {
   float up    = texture2D(uStateTex, centerUv + vec2(0.0,  uTexelSize)).r;
 
   float neighbours = left + right + down + up;
-  float nextH = (neighbours * 0.5 - prev) * uDamping;
+  float nextH;
+  if (uPhysical > 0.5) {
+    vec2 edge = min(cell, vec2(uGridSize - 1.0) - cell);
+    float q = max(0.0, 1.0 - min(edge.x, edge.y) / uSpongeCells);
+    float g = uGammaDt + uSpongeGammaDt * q * q;
+    nextH = (2.0 * curr - (1.0 - g) * prev + uR2 * (neighbours - 4.0 * curr)) / (1.0 + g);
+  } else {
+    nextH = (neighbours * 0.5 - prev) * uDamping;
+  }
 
   gl_FragColor = vec4(nextH, curr, 0.0, 1.0);
 }

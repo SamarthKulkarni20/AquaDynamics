@@ -12,6 +12,14 @@ export class RippleSolver {
   constructor(gridSize, damping) {
     this.gridSize = gridSize;
     this.damping  = damping;
+    this.physicsMode = 'Legacy';
+    this.waveSpeed = 8;
+    this.absorbing = true;
+  }
+  configurePhysics({ physicsMode = 'Legacy', waveSpeed = 8, absorbing = true } = {}) {
+    this.physicsMode = physicsMode === 'Physical' ? 'Physical' : 'Legacy';
+    this.waveSpeed = waveSpeed;
+    this.absorbing = absorbing;
   }
   /** Advance simulation by dt wall-clock seconds using a fixed internal timestep. */
   step(dt) { void dt; }

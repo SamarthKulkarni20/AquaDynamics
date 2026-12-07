@@ -5,6 +5,12 @@ uniform float uHasEnvMap;
 uniform vec3 uSunDirection;
 uniform vec3 uSunColor;
 uniform float uSunIntensity;
+uniform float uAmbientScale;
+uniform float uLightning;
+uniform sampler2D uWakeFoam;
+uniform float uWakeActive;
+uniform float uUnderwater;
+uniform vec3 uUnderwaterColor;
 
 uniform vec3 uDeepColor;
 uniform vec3 uShallowColor;
@@ -122,6 +128,19 @@ void main() {
     return;
   }
 
+  // Underwater-only underside coloration, with simplified transmission and attenuation.
+  if (uUnderwater > 0.5) {
+    float facing = clamp(dot(-N, V), 0.0, 1.0);
+    vec3 transmission = mix(vec3(0.018,0.11,0.16),vec3(0.16,0.43,0.48),facing);
+    float glint = pow(max(dot(normalize(uSunDirection), -V),0.0),18.0);
+    transmission += vec3(0.10,0.18,0.16)*glint;
+    transmission *= max(0.08,uAmbientScale);
+    float attenuation = 1.0 - exp(-pow(dist * 0.047, 2.0));
+    gl_FragColor = vec4(mix(transmission,uUnderwaterColor,attenuation),1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    return;
+  }
   vec3 L = normalize(uSunDirection);
   vec3 H = normalize(L + V);
 
@@ -159,7 +178,7 @@ void main() {
   bodyColor += uScatterColor * uSunColor * (forwardScatter * crestThinness + ambientBounce) * uScatterStrength;
 
   // Combine refracted body colour and reflected sky using Fresnel
-  vec3 color = mix(bodyColor, envReflection * uReflectionStrength, fresnel);
+  vec3 color = mix(bodyColor * uAmbientScale, envReflection * uReflectionStrength, fresnel);
 
   // 4. GGX microfacet specular sun glint
   float alpha = max(uRoughness * uRoughness, 0.002);
@@ -181,9 +200,18 @@ void main() {
     crestSignal * (0.52 + 0.72 * foamNoise)
   ) * foamFade;
 
-  vec3 foamLit = uFoamColor * (0.45 + 0.55 * NdotL);
+  vec3 foamLit = uFoamColor * (0.45 + 0.55 * NdotL) * uAmbientScale;
   color = mix(color, foamLit, clamp(foamMask * uFoamIntensity, 0.0, 1.0));
 
+  // Surface-locked foam history: texture UV derives from displaced world XZ.
+  if (uWakeActive > 0.5) {
+    vec2 wakeUV = (vWorldPosition.xz - uRippleDomainMin) / uRippleDomainSize;
+    if (wakeUV.x >= 0.0 && wakeUV.x <= 1.0 && wakeUV.y >= 0.0 && wakeUV.y <= 1.0) {
+      float wake = texture2D(uWakeFoam,wakeUV).r;
+      float breakup = valueNoise(vWorldPosition.xz*3.7+vec2(uTime*0.17,-uTime*0.11));
+      color = mix(color,foamLit,clamp(wake*(0.50+breakup*0.95),0.0,0.94));
+    }
+  }
   // 6. Exponential squared horizon fog: sample sky cubemap just above horizon
   // along the view ray so distant water blends seamlessly at any sun angle.
   vec3 horizonDir = normalize(vec3(
@@ -195,6 +223,7 @@ void main() {
   float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
   color = mix(color, horizonFogColor, clamp(fogFactor, 0.0, 1.0));
 
+  color += vec3(0.18, 0.24, 0.36) * uLightning;
   gl_FragColor = vec4(color, 1.0);
 
   #include <tonemapping_fragment>

@@ -1,5 +1,6 @@
 import { RippleSolver } from './RippleSolver.js';
 import { RippleTexture } from './RippleTexture.js';
+import { ripplePhysics, edgeGammaDt } from './RipplePhysics.js';
 
 /**
  * CPU-side 2D height-field wave solver using the classic explicit finite-difference
@@ -47,6 +48,28 @@ export class CPURippleSolver extends RippleSolver {
     const prev = this._prev;
     const next = prev; // reuse prev buffer as output
 
+    if (this.physicsMode === 'Physical') {
+      const p = ripplePhysics(N, this.damping, this.waveSpeed, this.absorbing);
+      const key = `${N}/${this.damping}/${this.waveSpeed}/${this.absorbing}`;
+      if (this._physicsKey !== key) {
+        this._physicsKey = key;
+        this._edgeGamma = new Float64Array(N);
+        this._edgeDistance = new Int32Array(N);
+        for (let i = 0; i < N; i++) {
+          this._edgeDistance[i] = Math.min(i, N - 1 - i);
+          this._edgeGamma[i] = edgeGammaDt(i, p);
+        }
+      }
+      const dist = this._edgeDistance, gamma = this._edgeGamma, r2 = p.r2;
+      for (let j = 1; j < N - 1; j++) {
+        const row = j*N, dj = dist[j];
+        for (let i = 1; i < N - 1; i++) {
+          const k = row+i, h = curr[k], g = gamma[Math.min(dist[i], dj)];
+          const lap = curr[k-1]+curr[k+1]+curr[k-N]+curr[k+N]-4*h;
+          next[k] = (2*h-(1-g)*prev[k]+r2*lap)/(1+g);
+        }
+      }
+    } else {
     for (let j = 1; j < N - 1; j++) {
       for (let i = 1; i < N - 1; i++) {
         const idx = j * N + i;
@@ -55,6 +78,8 @@ export class CPURippleSolver extends RippleSolver {
           curr[idx - N] + curr[idx + N];
         next[idx] = (neighbours * 0.5 - prev[idx]) * this.damping;
       }
+    }
+
     }
 
     // Dirichlet zero boundary (edges fixed at 0).
@@ -96,6 +121,7 @@ export class CPURippleSolver extends RippleSolver {
   getTexture()   { return this._rippleTexture.texture; }
 
   clear() {
+    this._accumulator = 0;
     this._curr.fill(0);
     this._prev.fill(0);
     this._rippleTexture.upload(this._curr);

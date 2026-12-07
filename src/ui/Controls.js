@@ -94,9 +94,12 @@ export class Controls {
       .onChange(v => this.water.setRippleSolver(v));
 
     f.add(rp, 'enabled').name('Enable Ripples');
+    f.add(rp, 'physicsMode', ['Physical', 'Legacy']).name('Wave physics').onChange(v => this.water.setRipplePhysics(v));
+    f.add(rp, 'waveSpeed', 2, 8, 0.5).name('Wave speed (m/s)').onFinishChange(() => {sync();this.water.clearRipples();});
+    f.add(rp, 'absorbing').name('Absorbing edges').onChange(() => {sync();this.water.clearRipples();});
 
     f.add(rp, 'damping', 0.900, 0.999, 0.001).name('Damping').onChange(sync);
-    f.add(rp, 'impulseRadius', 1, 20, 0.5).name('Drop Radius (px)');
+    f.add(rp, 'impulseRadius', 1, 20, 0.5).name('Radius (256-grid px)');
     f.add(rp, 'impulseStrength', 0.05, 2.0, 0.05).name('Drop Strength');
     f.add(rp, 'scale', 0.0, 2.0, 0.05).name('Height Scale').onChange(sync);
     f.add(rp, 'normalStrength', 0.0, 6.0, 0.1).name('Normal Strength').onChange(sync);
@@ -225,6 +228,7 @@ export class Controls {
   _buildEnvironmentFolder() {
     const f = this.gui.addFolder('Environment');
     const updateSun = () => {
+      if (this.atmosphere) { this.atmosphere.manual(this.uiState.sunElevation, this.uiState.sunAzimuth); return; }
       const dir = this.sky.setSunPosition(this.uiState.sunElevation, this.uiState.sunAzimuth);
       this.sceneManager.setSunDirection(dir);
       this.water.setSunDirection(dir);

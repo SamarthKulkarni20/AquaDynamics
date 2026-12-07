@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RippleSolver } from './RippleSolver.js';
+import { ripplePhysics } from './RipplePhysics.js';
 import rippleUpdateVert from './shaders/rippleUpdate.vert.glsl?raw';
 import rippleUpdateFrag from './shaders/rippleUpdate.frag.glsl?raw';
 import rippleImpulseFrag from './shaders/rippleImpulse.frag.glsl?raw';
@@ -66,6 +67,11 @@ export class GPURippleSolver extends RippleSolver {
         uTexelSize: { value: 1 / gridSize },
         uGridSize:  { value: gridSize },
         uDamping:   { value: damping },
+        uPhysical:  { value: 0 },
+        uR2: { value: 0.5 },
+        uGammaDt: { value: 0 },
+        uSpongeCells: { value: 1 },
+        uSpongeGammaDt: { value: 0 },
       },
       depthTest: false,
       depthWrite: false,
@@ -194,6 +200,13 @@ export class GPURippleSolver extends RippleSolver {
     this._updateMat.uniforms.uTexelSize.value = 1 / this.gridSize;
     this._updateMat.uniforms.uGridSize.value = this.gridSize;
     this._updateMat.uniforms.uDamping.value = this.damping;
+    const u = this._updateMat.uniforms;
+    u.uPhysical.value = this.physicsMode === 'Physical' ? 1 : 0;
+    if (u.uPhysical.value) {
+      const p = ripplePhysics(this.gridSize, this.damping, this.waveSpeed, this.absorbing);
+      u.uR2.value=p.r2; u.uGammaDt.value=p.gammaDt;
+      u.uSpongeCells.value=p.spongeCells; u.uSpongeGammaDt.value=p.spongeGammaDt;
+    }
 
     this._renderPass(this._updateMat, writeTarget);
 

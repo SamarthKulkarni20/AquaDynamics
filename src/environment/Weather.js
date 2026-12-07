@@ -132,6 +132,7 @@ export class Weather {
 
     this.renderer.instance.toneMappingExposure = sampleCurve(t, [0.78, 0.70, 0.58, 0.46, 0.36]);
 
+    this.afterLighting?.();
     if (refreshEnvMap) {
       const envMap = this.sky.updateEnvironmentMap(this.renderer.instance, this.sceneManager.scene);
       this.water.setEnvironmentMap(envMap);

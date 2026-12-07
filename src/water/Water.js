@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { WaterGeometry } from './WaterGeometry.js';
 import { GerstnerWaves } from './GerstnerWaves.js';
+import { ripplePhysics } from './ripples/RipplePhysics.js';
 import { CPURippleSolver } from './ripples/CPURippleSolver.js';
 import { GPURippleSolver } from './ripples/GPURippleSolver.js';
 import waterVertexShader   from './shaders/water.vert.glsl?raw';
@@ -30,6 +31,9 @@ const RIPPLE_DOMAIN_HALF = 100.0;
 export function createDefaultRippleParams() {
   return {
     solverType:     'CPU',
+    physicsMode:    'Physical',
+    waveSpeed:      8,
+    absorbing:      true,
     enabled:        true,
     gridSize:       256,
     damping:        0.990,
@@ -58,6 +62,7 @@ export class Water {
     // --- Ripple solver (CPU default, interchangeable with GPU solver) ---
     const rp = this.rippleParams;
     this._solver = this._createSolver(rp.solverType, rp.gridSize, rp.damping);
+    this._solver.configurePhysics(rp);
     this._rippleTexture = this._solver.getTexture();
     const decode = this._solver.getDecodeParams();
     // -----------------------------------------------------------------
@@ -88,6 +93,8 @@ export class Water {
         uSunDirection:  { value: sunDirection.clone().normalize() },
         uSunColor:      { value: new THREE.Color(0xfff1d6)        },
         uSunIntensity:  { value: 2.8 },
+        uAmbientScale: { value: 1.0 },
+        uLightning: { value: 0.0 },
         // Water body colours
         uDeepColor:    { value: new THREE.Color(this.materialParams.deepColor)    },
         uShallowColor: { value: new THREE.Color(this.materialParams.shallowColor) },
@@ -141,12 +148,18 @@ export class Water {
    */
   setRippleSolver(solverType) {
     const rp = this.rippleParams;
-    if (solverType === rp.solverType && this._solver) return;
+    // lil-gui mutates rp.solverType before its onChange callback.
+    const actual = this._solver instanceof GPURippleSolver ? 'GPU' : 'CPU';
+    if (solverType === actual && this._solver) { rp.solverType = actual; return; }
 
     const oldSolver = this._solver;
-    this._solver = this._createSolver(solverType, rp.gridSize, rp.damping);
+    try {
+      this._solver = this._createSolver(solverType, rp.gridSize, rp.damping);
+    } catch (error) { rp.solverType = actual; throw error; }
+    this._solver.configurePhysics(rp);
     rp.solverType = solverType;
     oldSolver.dispose();
+    this.surfaceProbe?.invalidate();
 
     this._syncSolverTexture();
   }
@@ -195,12 +208,17 @@ export class Water {
     const u = (worldX + RIPPLE_DOMAIN_HALF) / (RIPPLE_DOMAIN_HALF * 2);
     const v = (worldZ + RIPPLE_DOMAIN_HALF) / (RIPPLE_DOMAIN_HALF * 2);
     if (u < 0 || u > 1 || v < 0 || v > 1) return;
-    this._solver.addImpulse(u, v, radius, strength);
+    // Keep source width in metres in Physical mode. Radius UI and existing callers
+    // specify equivalent texels at the original reference resolution of 256.
+    const r = rp.physicsMode === 'Physical' ? radius*(rp.gridSize-1)/255 : radius;
+    this._solver.addImpulse(u, v, r, strength);
   }
 
   /** Clears all ripple state. */
   clearRipples() {
     this._solver.clear();
+    this.surfaceProbe?.invalidate();
+    this.surfaceProbe?.invalidate();
     this._syncSolverTexture();
   }
 
@@ -211,6 +229,7 @@ export class Water {
   setRippleGridSize(gridSize) {
     this.rippleParams.gridSize = gridSize;
     this._solver.resize(gridSize);
+    this.surfaceProbe?.invalidate();
     this._syncSolverTexture();
   }
 
@@ -221,6 +240,18 @@ export class Water {
     u.uRippleScale.value          = rp.scale;
     u.uRippleNormalStrength.value = rp.normalStrength;
     this._solver.damping          = rp.damping;
+    this._solver.configurePhysics(rp);
+  }
+
+  setRipplePhysics(mode) {
+    this.rippleParams.physicsMode = mode === 'Legacy' ? 'Legacy' : 'Physical';
+    this.syncRippleParams();
+    this.clearRipples();
+  }
+  getRipplePhysicsInfo() {
+    const p=this.rippleParams, dx=200/(p.gridSize-1);
+    const physical=p.physicsMode==='Physical';
+    return {mode:p.physicsMode, dx, speed:physical?ripplePhysics(p.gridSize,p.damping,p.waveSpeed,p.absorbing).speed:dx*60/Math.sqrt(2), absorbing:physical&&p.absorbing};
   }
 
   // ---- Material API ---------------------------------------------------

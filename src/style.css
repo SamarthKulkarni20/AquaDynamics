@@ -26,3 +26,89 @@ body {
   width: 100%;
   height: 100%;
 }
+
+
+/* M6.1 camera controls; the navigation HUD comes in M6.2. */
+.camera-mode-bar {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  z-index: 20;
+  padding: 10px;
+  border: 1px solid rgba(159, 212, 239, .28);
+  border-radius: 12px;
+  background: rgba(8, 23, 35, .88);
+  color: #e2f2fa;
+  box-shadow: 0 6px 24px rgba(0,0,0,.28);
+  font-size: 12px;
+  text-align: center;
+}
+.camera-mode-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.camera-mode-buttons button {
+  cursor: pointer;
+  padding: 7px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(159, 212, 239, .24);
+  color: inherit;
+  background: #172d3d;
+  white-space: nowrap;
+  font: inherit;
+}
+.camera-mode-buttons button:hover { background: #25495d; }
+.camera-mode-buttons button[aria-pressed="true"] { background: #a4d8ed; color: #102532; border-color: #a4d8ed; }
+.camera-mode-buttons button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.camera-mode-hint { margin-top: 7px; color: #bdd3df; line-height: 1.4; }
+
+/* M6.2 navigation interface. Canvas stays full size behind lightweight overlays. */
+.nav-hud { --ink:#e5f3fa; --muted:#9db5c5; --accent:#72dbe3; --line:rgba(141,200,222,.21); position:absolute; inset:0; z-index:30; pointer-events:none; color:var(--ink); font-size:13px; }
+.nav-hud[hidden], .nav-restore[hidden], .nav-gui-hidden, .nav-legacy-camera, .nav-legacy-stats { display:none !important; }
+.nav-panel { pointer-events:auto; background:rgba(8,24,37,.92); border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px #0004; padding:14px; }
+.nav-top { position:absolute; top:12px; left:12px; right:12px; display:flex; align-items:center; gap:16px; justify-content:space-between; padding:10px 14px; }
+.nav-brand,.nav-status,.nav-actions { display:flex; align-items:center; gap:10px; }
+.nav-brand strong { display:block; font-size:14px; letter-spacing:.12em; }
+.nav-brand small { display:block; font-size:9px; letter-spacing:.14em; color:var(--muted); margin-top:3px; }
+.nav-logo { font-size:30px; color:var(--accent); line-height:1; }
+.nav-status { font-size:10px; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
+.nav-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); }
+.nav-sep { color:#47616d; }
+.nav-actions { gap:6px; }
+.nav-hud button,.nav-restore { font:inherit; color:inherit; background:#172f41; border:1px solid #345264; border-radius:6px; padding:7px 9px; cursor:pointer; white-space:nowrap; }
+.nav-hud button:hover:not(:disabled),.nav-restore:hover { background:#28485b; }
+.nav-hud button[aria-pressed="true"] { background:#173d48; border-color:var(--accent); color:var(--accent); }
+.nav-hud button:disabled { opacity:.38; cursor:not-allowed; }
+.nav-hud button:focus-visible,.nav-restore:focus-visible,.nav-hud input:focus-visible { outline:2px solid #9deaf1; outline-offset:2px; }
+.nav-eyebrow { color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.12em; }
+.nav-telemetry { position:absolute; top:86px; left:12px; width:224px; }
+.nav-speed { font-size:48px; font-weight:600; letter-spacing:-.05em; line-height:1.12; font-variant-numeric:tabular-nums; margin-top:8px; }
+.nav-speed small { font-size:15px; font-weight:400; color:var(--muted); letter-spacing:0; margin-left:6px; }
+.nav-muted { font-size:11px; color:var(--muted); line-height:1.5; }
+.nav-compass { display:flex; gap:13px; align-items:center; margin:15px 0; }
+.nav-compass-face { position:relative; width:82px; height:82px; flex:none; border:1px solid #496d7e; border-radius:50%; background:#0c2030; }
+.nav-compass-face>span { position:absolute; font-size:10px; color:#9db5c5; }
+.nav-compass-face .north { top:3px;left:50%;transform:translateX(-50%); }.nav-compass-face .south { bottom:3px;left:50%;transform:translateX(-50%); }.nav-compass-face .east { right:5px;top:50%;transform:translateY(-50%); }.nav-compass-face .west { left:4px;top:50%;transform:translateY(-50%); }
+.nav-needle { position:absolute; inset:15px; transition:opacity .15s; }.nav-needle i { display:block; position:absolute; left:50%; top:0; transform:translateX(-50%); width:0; height:0; border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:24px solid var(--accent); }.nav-compass-center { width:6px; height:6px; border-radius:50%; background:#d8e7ef; left:calc(50% - 3px); top:calc(50% - 3px); }
+.nav-heading { font-size:26px; font-variant-numeric:tabular-nums; }
+.nav-data { display:grid; grid-template-columns:1fr 1fr; gap:11px 8px; border-block:1px solid var(--line); padding:12px 0; }
+.nav-data small,.nav-line small { display:block; color:var(--muted); font-size:10px; letter-spacing:.06em; }.nav-data strong { display:block; font-size:13px; font-weight:600; margin-top:3px; font-variant-numeric:tabular-nums; }
+.nav-line { display:flex; justify-content:space-between; align-items:center; gap:8px; }.nav-line strong { font-size:12px; font-variant-numeric:tabular-nums; }
+.nav-throttle { margin:12px 0; }.nav-track { margin-top:7px; height:5px; background:#243c4b; border-radius:3px; overflow:hidden; }.nav-track span { display:block; height:100%; width:0; background:var(--accent); }.nav-track span.reverse { background:#e4b16a; }
+.nav-button-grid,.nav-preset-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }.nav-instructions { margin-top:10px; }
+.nav-environment { position:absolute; top:86px; right:12px; width:240px; }.nav-weather-title { margin:12px 0; }.nav-weather-title strong { font-size:18px; }.nav-weather-title span { color:var(--accent); font-variant-numeric:tabular-nums; }
+.nav-range-label { display:block; margin:14px 0; font-size:11px; color:var(--muted); }.nav-range-label input { display:block; width:100%; margin:8px 0 0; accent-color:var(--accent); }.nav-environment .nav-button-grid { margin:9px 0; }
+.nav-bottom { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); text-align:center; max-width:calc(100% - 24px); padding:10px 14px; }.nav-cameras { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin:7px 0; }.nav-cameras kbd { font:inherit; color:var(--muted); font-size:10px; }
+.nav-restore { position:absolute; right:12px; top:12px; z-index:31; color:#e5f3fa; background:#102739; }
+.nav-advanced-gui { top:86px !important; right:12px !important; z-index:45 !important; max-height:calc(100vh - 180px); }.nav-advanced-open .nav-environment { display:none; }
+.nav-benchmark .nav-hud,.nav-benchmark .nav-restore { visibility:hidden; }.nav-benchmark-gui { pointer-events:none; }
+@media(max-width:920px){.nav-top{gap:6px;flex-wrap:wrap}.nav-status{order:3;width:100%}.nav-telemetry,.nav-environment,.nav-advanced-gui{top:110px !important}.nav-telemetry{width:196px}.nav-environment{width:210px}}
+@media(max-width:650px){.nav-top{left:6px;right:6px;top:6px;padding:8px}.nav-brand strong{font-size:11px}.nav-brand small{font-size:8px}.nav-actions{flex-wrap:wrap}.nav-hud button{padding:5px 6px;font-size:11px}.nav-telemetry,.nav-environment{top:126px !important;width:150px;padding:9px;max-height:calc(100% - 240px);overflow:auto}.nav-telemetry{left:6px}.nav-environment{right:6px}.nav-speed{font-size:33px}.nav-compass{gap:6px;margin:9px 0}.nav-compass-face{width:58px;height:58px}.nav-needle{inset:10px}.nav-needle i{border-bottom-width:18px;border-left-width:5px;border-right-width:5px}.nav-heading{font-size:18px}.nav-data{gap:7px}.nav-data strong{font-size:11px}.nav-weather-title strong{font-size:14px}.nav-bottom{width:calc(100% - 12px);bottom:6px;padding:8px}.nav-advanced-gui{top:126px !important;max-width:calc(100vw - 12px)}}
+@media(max-height:600px){.nav-telemetry,.nav-environment{max-height:calc(100% - 225px);overflow:auto}}
+
+/* M6.3 atmosphere controls */
+.nav-environment { max-height:calc(100% - 190px); overflow-y:auto; scrollbar-width:thin; }
+.nav-time {border-top:1px solid var(--line);padding-top:12px;margin-top:12px;margin-bottom:9px;}
+.nav-time-presets {margin-top:8px;}
+.nav-time [data-act="cycle"] {width:100%;}
+@media(max-width:920px){.nav-environment{max-height:calc(100% - 215px)}}
+@media(max-width:650px){.nav-environment{max-height:calc(100% - 240px)}}

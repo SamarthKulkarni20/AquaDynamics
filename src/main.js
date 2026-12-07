@@ -1,4 +1,14 @@
 import './style.css';
+import { updateFloatingContacts } from './objects/FloatingContacts.js';
+import { AdaptiveQuality } from './core/AdaptiveQuality.js';
+import { SimulationMenu } from './ui/SimulationMenu.js';
+import './ui/wave-lab.css';
+import { RippleSurfaceProbe } from './water/RippleSurfaceProbe.js';
+import { WaveLaboratory } from './ui/WaveLaboratory.js';
+import { WakeFoam } from './objects/WakeFoam.js';
+import { UnderwaterView } from './environment/UnderwaterView.js';
+import { Lighthouse } from './objects/Lighthouse.js';
+import { FloatingObjects } from './objects/FloatingObjects.js';
 import * as THREE from 'three';
 import { Renderer }      from './core/Renderer.js';
 import { CameraManager } from './core/CameraManager.js';
@@ -6,12 +16,14 @@ import { SceneManager }  from './core/SceneManager.js';
 import { AnimationLoop } from './core/AnimationLoop.js';
 import { Sky }           from './environment/Sky.js';
 import { Weather }       from './environment/Weather.js';
+import { Atmosphere }    from './environment/Atmosphere.js';
 import { Water }         from './water/Water.js';
 import { Boat }          from './objects/Boat.js';
 import { Rain }          from './objects/Rain.js';
 import { CPURippleSolver } from './water/ripples/CPURippleSolver.js';
 import { GPURippleSolver } from './water/ripples/GPURippleSolver.js';
 import { Controls }          from './ui/Controls.js';
+import { NavigationHUD }     from './ui/NavigationHUD.js';
 import { PerformanceLogger } from './utils/PerformanceLogger.js';
 
 const container = document.getElementById('app');
@@ -41,6 +53,15 @@ sceneManager.add(water.mesh);
 
 const boat = new Boat({ x: 0, z: 12, yaw: 0.4 });
 sceneManager.add(boat.group);
+cameraManager.attachBoat(boat);
+
+
+const lighthouse = new Lighthouse({ x: 86, z: -72 });
+sceneManager.add(lighthouse.group);
+boat.setObstacles([{ name: 'Lighthouse', x: lighthouse.group.position.x, z: lighthouse.group.position.z, radius: 14.5 }]);
+
+const floatingObjects = new FloatingObjects();
+sceneManager.add(floatingObjects.group);
 
 const rain = new Rain({
   maxParticles: 2800,
@@ -64,6 +85,7 @@ water.setEnvironmentMap(
   sky.updateEnvironmentMap(renderer.instance, sceneManager.scene)
 );
 
+const atmosphere = new Atmosphere({sky,water,weather,sceneManager,renderer,cameraManager});
 const simState = { paused: false, simulationTime: 0 };
 const perfLogger = new PerformanceLogger({
   renderer: renderer.instance,
@@ -86,6 +108,28 @@ const controls = new Controls({
   perfLogger,
 });
 
+controls.atmosphere = atmosphere;
+const surfaceProbe = new RippleSurfaceProbe(water, renderer.instance);
+water.surfaceProbe = surfaceProbe;
+const wakeFoam = new WakeFoam(water);
+const underwaterView = new UnderwaterView({water, sceneManager, cameraManager});
+let environmentSuspended = false;
+let savedEnvironmentVisibility = null;
+function syncBenchmarkEnvironment() {
+  const locked = cameraManager.benchmarkLocked;
+  if (locked === environmentSuspended) return;
+  environmentSuspended = locked;
+  if (locked) {
+    savedEnvironmentVisibility = [lighthouse.group.visible, floatingObjects.group.visible];
+    lighthouse.group.visible = false;
+    floatingObjects.group.visible = false;
+    wakeFoam.clear();
+  } else if (savedEnvironmentVisibility) {
+    [lighthouse.group.visible, floatingObjects.group.visible] = savedEnvironmentVisibility;
+  }
+}
+perfLogger.atmosphere = atmosphere;
+
 // ---- Ripple raycasting ------------------------------------------------
 // We raycast against an infinite horizontal plane at y=0 (the mean water level).
 // Using the displaced mesh would require CPU read-back; the flat-plane approximation
@@ -106,7 +150,7 @@ function pointerToWorld(clientX, clientY) {
 }
 
 function dropRippleAt(clientX, clientY) {
-  if (!water.rippleParams.enabled || simState.paused) return;
+  if (!water.rippleParams.enabled || simState.paused || cameraManager.benchmarkLocked) return;
   const hit = pointerToWorld(clientX, clientY);
   if (hit) water.addRippleAt(hit.x, hit.z);
 }
@@ -187,10 +231,12 @@ function syncBoatInputFromKeys() {
 }
 
 function handleKeyDown(e) {
-  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+  if (cameraManager.benchmarkLocked || e.ctrlKey || e.metaKey || e.altKey ||
+      e.target?.closest?.('input, select, textarea, [contenteditable="true"]')) return;
   if (!['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
     return;
   }
+  e.preventDefault();
   _keysDown.add(e.code);
   if (boat.params.autopilot) {
     boat.params.autopilot = false;
@@ -205,6 +251,12 @@ function handleKeyUp(e) {
   syncBoatInputFromKeys();
 }
 
+function handleInputBlur() {
+  _keysDown.clear();
+  syncBoatInputFromKeys();
+}
+
+window.addEventListener('blur', handleInputBlur);
 window.addEventListener('keydown', handleKeyDown);
 window.addEventListener('keyup', handleKeyUp);
 // -----------------------------------------------------------------------
@@ -214,37 +266,61 @@ function handleResize() {
   const h = container.clientHeight;
   cameraManager.resize(w, h);
   renderer.resize(w, h);
-  rain.setPixelRatio(renderer.instance.getPixelRatio());
+  quality.resize();
 }
 window.addEventListener('resize', handleResize);
 
 const loop = new AnimationLoop({
   onUpdate: (deltaTime) => {
+    syncBenchmarkEnvironment();
+    quality.beforeFrame();
+    const probeNeeded = water.rippleParams.solverType === 'CPU' || surfaceProbe.coupling || (waveLab.open && !hud.hidden);
+    surfaceProbe.setActive(!cameraManager.benchmarkLocked && probeNeeded);
     perfLogger.onFrameBegin();
     if (!simState.paused) {
       simState.simulationTime += deltaTime;
+      atmosphere.update(deltaTime);
       boat.update(deltaTime, water, simState.simulationTime);
+      if (!cameraManager.benchmarkLocked) wakeFoam.update(deltaTime, boat);
       rain.update(deltaTime, water);
+      if (!cameraManager.benchmarkLocked) updateFloatingContacts(floatingObjects, boat, surfaceProbe.floatingSurface, deltaTime, simState.simulationTime);
+      if (!cameraManager.benchmarkLocked) lighthouse.update(deltaTime, atmosphere, weather);
       perfLogger.runRippleTimed(() => {
         perfLogger.runTimedInjector();
         water.stepRipples(deltaTime);
       });
+      if (!cameraManager.benchmarkLocked) surfaceProbe.refresh(deltaTime);
     }
     sky.update(simState.simulationTime);
     water.update(simState.simulationTime);
-    cameraManager.update();
+    cameraManager.update(deltaTime);
+    underwaterView.update(simState.simulationTime);
   },
   onRender: () => {
     perfLogger.runRenderTimed(() => renderer.render(sceneManager.scene, cameraManager.camera));
     perfLogger.onFrameEnd();
+    hud.frame();
+    waveLab.frame();
+    quality.frame();
   },
 });
 
+const hud = new NavigationHUD({ container, cameraManager, boat, water, weather, controls, simState, atmosphere, stats: loop.stats });
+const waveLab = new WaveLaboratory({hud,water,boat,probe:surfaceProbe,simState,cameraManager,lighthouse});
+const quality = new AdaptiveQuality({renderer,rain,probe:surfaceProbe,cameraManager,simState,waveLab,container});
+const simulationMenu = new SimulationMenu({container,hud,quality,waveLab,boat,water,wakeFoam,probe:surfaceProbe,weather,rain,atmosphere,cameraManager,simState,controls,clearInput:handleInputBlur});
 loop.start();
+simulationMenu.open();
 
 window.__OCEAN_DEBUG__ = {
+  surfaceProbe, waveLab, quality, simulationMenu,
+  sampleSurfaceAt: (x,z,t=simState.simulationTime) => {
+    const sample=surfaceProbe.evaluateSurfaceAt(x,z,t);
+    return {height:sample.position.y,ripple:surfaceProbe.height(x,z),normal:sample.normal.toArray(),available:surfaceProbe.available};
+  },
+  wakeFoam, underwaterView,
   water, sky, simState, renderer, boat, rain, weather, perfLogger,
-  cameraManager, controls,
+  cameraManager, controls, hud, atmosphere,lighthouse,floatingObjects,
   runExperiments: (opts) => perfLogger.runAllExperiments(opts),
   evaluateGerstnerAt: (x, z, t = simState.simulationTime) => {
     const r = water.evaluateAt(x, z, t);
@@ -271,9 +347,12 @@ window.__OCEAN_DEBUG__ = {
     }
     return null;
   },
-  compareSolvers: (gridSize = 128, steps = 30, damping = 0.990) => {
+  compareSolvers: (gridSize = 128, steps = 30, damping = 0.990, physicsMode = 'Legacy') => {
     const cpu = new CPURippleSolver(gridSize, damping);
     const gpu = new GPURippleSolver(renderer.instance, gridSize, damping);
+    const physics = {physicsMode, waveSpeed:water.rippleParams.waveSpeed, absorbing:water.rippleParams.absorbing};
+    cpu.configurePhysics(physics);
+    gpu.configurePhysics(physics);
     const applyTestImpulses = (solver) => {
       solver.addImpulse(0.5, 0.5, 6.0, 0.80);
       solver.addImpulse(0.32, 0.68, 4.0, 0.45);
@@ -327,6 +406,7 @@ window.__OCEAN_DEBUG__ = {
       gridSize,
       steps,
       damping,
+      physicsMode: cpu.physicsMode,
       gpuFormat: gpu.textureFormatName,
       maxAbsDiff,
       rmse: Math.sqrt(sqDiffSum / n),
@@ -345,13 +425,23 @@ window.__OCEAN_DEBUG__ = {
 
 window.addEventListener('beforeunload', () => {
   window.removeEventListener('resize', handleResize);
+  window.removeEventListener('blur', handleInputBlur);
   window.removeEventListener('keydown', handleKeyDown);
   window.removeEventListener('keyup', handleKeyUp);
+  simulationMenu.dispose();
+  waveLab.dispose();
+  surfaceProbe.dispose();
+  hud.dispose();
   controls.dispose();
   loop.dispose();
   perfLogger.dispose();
   rain.dispose();
+  floatingObjects.dispose();
+  lighthouse.dispose();
+  wakeFoam.dispose();
+  underwaterView.dispose();
   boat.dispose();
+  atmosphere.dispose();
   water.dispose();
   sky.dispose();
   cameraManager.dispose();
