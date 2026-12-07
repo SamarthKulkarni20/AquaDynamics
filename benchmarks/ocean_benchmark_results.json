@@ -1,0 +1,5250 @@
+{
+  "timestamp": "2026-11-28T06:42:33.987Z",
+  "trialsPerCondition": 3,
+  "hardware": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "platform": "Win32",
+    "hardwareConcurrency": 8,
+    "deviceMemoryGB": 8,
+    "devicePixelRatio": 1.0000000298023224,
+    "viewportWidth": 1280,
+    "viewportHeight": 720,
+    "webglVendor": "Google Inc. (Intel)",
+    "webglRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "glslVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "maxTextureSize": 16384,
+    "maxVertexTextureUnits": 16,
+    "hasDisjointTimerQueryWebGL2": true,
+    "hasPerformanceMemory": true,
+    "gpuRippleFormat": "FloatType/HalfFloatType (probe when GPU active)"
+  },
+  "experiments": {
+    "experimentA_WaveModels": [
+      {
+        "model": "Sine",
+        "meshSegments": 256,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.14,
+            "fpsMeanOfFrames": 60.25,
+            "fpsMin": 52.91,
+            "fpsMax": 70.42,
+            "frameTimeMs": {
+              "mean": 16.627,
+              "std": 0.696,
+              "p95": 17.7
+            },
+            "cpuWorkMs": 1.217,
+            "rippleCpuMs": {
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.742,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.889,
+              "std": 1.488,
+              "p95": 6.548
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 54.59,
+              "jsHeapTotalMB": 65.87
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.07,
+            "fpsMeanOfFrames": 60.15,
+            "fpsMin": 56.5,
+            "fpsMax": 65.79,
+            "frameTimeMs": {
+              "mean": 16.648,
+              "std": 0.605,
+              "p95": 17.6
+            },
+            "cpuWorkMs": 1.105,
+            "rippleCpuMs": {
+              "mean": 0.002,
+              "std": 0.013,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.723,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 5.803,
+              "std": 1.954,
+              "p95": 7.865
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 22.3,
+              "jsHeapTotalMB": 36.14
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.06,
+            "fpsMeanOfFrames": 60.1,
+            "fpsMin": 56.5,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.65,
+              "std": 0.444,
+              "p95": 17.5
+            },
+            "cpuWorkMs": 0.928,
+            "rippleCpuMs": {
+              "mean": 0.005,
+              "std": 0.022,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.587,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 6.334,
+              "std": 2.143,
+              "p95": 13.16
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 23.13,
+              "jsHeapTotalMB": 36.14
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.09,
+          "fpsStd": 0.04,
+          "frameTimeMs": 16.642,
+          "frameTimeStdMs": 0.013,
+          "cpuWorkMs": 1.083,
+          "rippleCpuMs": 0.002,
+          "rippleCpuStdMs": 0.003,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 5.675,
+          "renderGpuStdMs": 0.731,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 54.59,
+            "jsHeapTotalMB": 65.87
+          }
+        }
+      },
+      {
+        "model": "Gerstner",
+        "meshSegments": 256,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.08,
+            "fpsMeanOfFrames": 60.15,
+            "fpsMin": 54.35,
+            "fpsMax": 65.79,
+            "frameTimeMs": {
+              "mean": 16.645,
+              "std": 0.581,
+              "p95": 17.5
+            },
+            "cpuWorkMs": 0.93,
+            "rippleCpuMs": {
+              "mean": 0.005,
+              "std": 0.022,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.562,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.635,
+              "std": 0.815,
+              "p95": 6.309
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 23.57,
+              "jsHeapTotalMB": 36.14
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.07,
+            "fpsMin": 55.87,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 0.5,
+              "p95": 17.6
+            },
+            "cpuWorkMs": 0.835,
+            "rippleCpuMs": {
+              "mean": 0.01,
+              "std": 0.03,
+              "p95": 0.1
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.497,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 5.292,
+              "std": 1.091,
+              "p95": 6.387
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 24,
+              "jsHeapTotalMB": 36.14
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.1,
+            "fpsMeanOfFrames": 60.17,
+            "fpsMin": 53.76,
+            "fpsMax": 66.23,
+            "frameTimeMs": {
+              "mean": 16.64,
+              "std": 0.605,
+              "p95": 17.6
+            },
+            "cpuWorkMs": 0.99,
+            "rippleCpuMs": {
+              "mean": 0.012,
+              "std": 0.032,
+              "p95": 0.1
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.593,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.952,
+              "std": 1.163,
+              "p95": 5.079
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 24.51,
+              "jsHeapTotalMB": 36.14
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.07,
+          "fpsStd": 0.04,
+          "frameTimeMs": 16.649,
+          "frameTimeStdMs": 0.012,
+          "cpuWorkMs": 0.918,
+          "rippleCpuMs": 0.009,
+          "rippleCpuStdMs": 0.004,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 4.626,
+          "renderGpuStdMs": 0.67,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 23.57,
+            "jsHeapTotalMB": 36.14
+          }
+        }
+      },
+      {
+        "model": "Sine",
+        "meshSegments": 512,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 44.51,
+            "fpsMeanOfFrames": 51.03,
+            "fpsMin": 17.21,
+            "fpsMax": 112.36,
+            "frameTimeMs": {
+              "mean": 22.465,
+              "std": 8.682,
+              "p95": 36.1
+            },
+            "cpuWorkMs": 0.567,
+            "rippleCpuMs": {
+              "mean": 0.003,
+              "std": 0.018,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.363,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 8.284,
+              "std": 5.562,
+              "p95": 23.392
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 82.86,
+              "jsHeapTotalMB": 85.18
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 53.8,
+            "fpsMeanOfFrames": 56.81,
+            "fpsMin": 27.1,
+            "fpsMax": 116.28,
+            "frameTimeMs": {
+              "mean": 18.588,
+              "std": 5.007,
+              "p95": 30.7
+            },
+            "cpuWorkMs": 0.64,
+            "rippleCpuMs": {
+              "mean": 0.002,
+              "std": 0.013,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.417,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 7.614,
+              "std": 5.312,
+              "p95": 19.443
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 83.08,
+              "jsHeapTotalMB": 85.43
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 59.05,
+            "fpsMeanOfFrames": 60.42,
+            "fpsMin": 36.63,
+            "fpsMax": 106.38,
+            "frameTimeMs": {
+              "mean": 16.935,
+              "std": 2.618,
+              "p95": 20.7
+            },
+            "cpuWorkMs": 0.547,
+            "rippleCpuMs": {
+              "mean": 0.002,
+              "std": 0.013,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.377,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 6.286,
+              "std": 1.996,
+              "p95": 9.738
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 83.26,
+              "jsHeapTotalMB": 85.68
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 52.45,
+          "fpsStd": 7.36,
+          "frameTimeMs": 19.329,
+          "frameTimeStdMs": 2.839,
+          "cpuWorkMs": 0.585,
+          "rippleCpuMs": 0.002,
+          "rippleCpuStdMs": 0.001,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 7.395,
+          "renderGpuStdMs": 1.017,
+          "memory": {
+            "meshSegments": 512,
+            "vertexCount": 263169,
+            "triangleCount": 524288,
+            "meshGeometryMB": 14.0313,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 82.86,
+            "jsHeapTotalMB": 85.18
+          }
+        }
+      },
+      {
+        "model": "Gerstner",
+        "meshSegments": 512,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 48.01,
+            "fpsMeanOfFrames": 59.09,
+            "fpsMin": 16.26,
+            "fpsMax": 270.27,
+            "frameTimeMs": {
+              "mean": 20.83,
+              "std": 10.078,
+              "p95": 42.8
+            },
+            "cpuWorkMs": 0.625,
+            "rippleCpuMs": {
+              "mean": 0.002,
+              "std": 0.013,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.443,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 7.967,
+              "std": 5.87,
+              "p95": 20.077
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 83.45,
+              "jsHeapTotalMB": 85.68
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 46.17,
+            "fpsMeanOfFrames": 62.33,
+            "fpsMin": 17.09,
+            "fpsMax": 222.22,
+            "frameTimeMs": {
+              "mean": 21.66,
+              "std": 11.29,
+              "p95": 40.4
+            },
+            "cpuWorkMs": 0.628,
+            "rippleCpuMs": {
+              "mean": 0.002,
+              "std": 0.013,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.413,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 9.92,
+              "std": 7.686,
+              "p95": 27.37
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 83.59,
+              "jsHeapTotalMB": 85.93
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 46.96,
+            "fpsMeanOfFrames": 52.85,
+            "fpsMin": 21.23,
+            "fpsMax": 113.64,
+            "frameTimeMs": {
+              "mean": 21.295,
+              "std": 7.66,
+              "p95": 35.3
+            },
+            "cpuWorkMs": 0.597,
+            "rippleCpuMs": {
+              "mean": 0.003,
+              "std": 0.018,
+              "p95": 0
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.387,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 9.34,
+              "std": 7.288,
+              "p95": 25.689
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 83.8,
+              "jsHeapTotalMB": 86.18
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 47.05,
+          "fpsStd": 0.92,
+          "frameTimeMs": 21.262,
+          "frameTimeStdMs": 0.416,
+          "cpuWorkMs": 0.617,
+          "rippleCpuMs": 0.002,
+          "rippleCpuStdMs": 0.001,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 9.076,
+          "renderGpuStdMs": 1.003,
+          "memory": {
+            "meshSegments": 512,
+            "vertexCount": 263169,
+            "triangleCount": 524288,
+            "meshGeometryMB": 14.0313,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 83.45,
+            "jsHeapTotalMB": 85.68
+          }
+        }
+      }
+    ],
+    "experimentB_CpuVsGpuGrid": [
+      {
+        "solverType": "CPU",
+        "gridSize": 64,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 59.39,
+            "fpsMeanOfFrames": 63.73,
+            "fpsMin": 22.12,
+            "fpsMax": 185.19,
+            "frameTimeMs": {
+              "mean": 16.838,
+              "std": 4.63,
+              "p95": 20.3
+            },
+            "cpuWorkMs": 1.053,
+            "rippleCpuMs": {
+              "mean": 0.305,
+              "std": 0.102,
+              "p95": 0.5
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.557,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.482,
+              "std": 3.551,
+              "p95": 8.072
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 64,
+              "solverType": "CPU",
+              "rippleHostKB": 48,
+              "rippleGpuKB": 16,
+              "rippleTotalMB": 0.0625,
+              "jsHeapUsedMB": 51.82,
+              "jsHeapTotalMB": 54.87
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.12,
+            "fpsMeanOfFrames": 60.18,
+            "fpsMin": 55.25,
+            "fpsMax": 68.03,
+            "frameTimeMs": {
+              "mean": 16.633,
+              "std": 0.522,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 1.123,
+            "rippleCpuMs": {
+              "mean": 0.272,
+              "std": 0.115,
+              "p95": 0.5
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.66,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.494,
+              "std": 0.105,
+              "p95": 3.678
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 64,
+              "solverType": "CPU",
+              "rippleHostKB": 48,
+              "rippleGpuKB": 16,
+              "rippleTotalMB": 0.0625,
+              "jsHeapUsedMB": 52.09,
+              "jsHeapTotalMB": 55.12
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.11,
+            "fpsMeanOfFrames": 60.15,
+            "fpsMin": 55.87,
+            "fpsMax": 65.79,
+            "frameTimeMs": {
+              "mean": 16.635,
+              "std": 0.396,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.815,
+            "rippleCpuMs": {
+              "mean": 0.203,
+              "std": 0.058,
+              "p95": 0.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.443,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.619,
+              "std": 0.246,
+              "p95": 4.075
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 64,
+              "solverType": "CPU",
+              "rippleHostKB": 48,
+              "rippleGpuKB": 16,
+              "rippleTotalMB": 0.0625,
+              "jsHeapUsedMB": 52.34,
+              "jsHeapTotalMB": 55.62
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 59.87,
+          "fpsStd": 0.42,
+          "frameTimeMs": 16.702,
+          "frameTimeStdMs": 0.118,
+          "cpuWorkMs": 0.997,
+          "rippleCpuMs": 0.26,
+          "rippleCpuStdMs": 0.052,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 3.865,
+          "renderGpuStdMs": 0.538,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 64,
+            "solverType": "CPU",
+            "rippleHostKB": 48,
+            "rippleGpuKB": 16,
+            "rippleTotalMB": 0.0625,
+            "jsHeapUsedMB": 51.82,
+            "jsHeapTotalMB": 54.87
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 64,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.12,
+            "fpsMeanOfFrames": 60.15,
+            "fpsMin": 57.8,
+            "fpsMax": 67.11,
+            "frameTimeMs": {
+              "mean": 16.633,
+              "std": 0.353,
+              "p95": 17
+            },
+            "cpuWorkMs": 1.015,
+            "rippleCpuMs": {
+              "mean": 0.497,
+              "std": 0.294,
+              "p95": 1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.617,
+              "std": 0.177,
+              "p95": 0.712
+            },
+            "renderCpuDispatchMs": 0.312,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.082,
+              "std": 0.16,
+              "p95": 3.337
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 64,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 128,
+              "rippleTotalMB": 0.125,
+              "jsHeapUsedMB": 53.01,
+              "jsHeapTotalMB": 56.12
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.1,
+            "fpsMeanOfFrames": 60.12,
+            "fpsMin": 58.14,
+            "fpsMax": 65.79,
+            "frameTimeMs": {
+              "mean": 16.638,
+              "std": 0.3,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.972,
+            "rippleCpuMs": {
+              "mean": 0.438,
+              "std": 0.25,
+              "p95": 0.8
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.677,
+              "std": 0.078,
+              "p95": 0.815
+            },
+            "renderCpuDispatchMs": 0.36,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.111,
+              "std": 0.112,
+              "p95": 3.274
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 64,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 128,
+              "rippleTotalMB": 0.125,
+              "jsHeapUsedMB": 53.4,
+              "jsHeapTotalMB": 56.37
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.1,
+            "fpsMeanOfFrames": 60.51,
+            "fpsMin": 43.1,
+            "fpsMax": 99.01,
+            "frameTimeMs": {
+              "mean": 16.638,
+              "std": 1.284,
+              "p95": 17.3
+            },
+            "cpuWorkMs": 0.947,
+            "rippleCpuMs": {
+              "mean": 0.432,
+              "std": 0.238,
+              "p95": 0.8
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.695,
+              "std": 0.294,
+              "p95": 0.86
+            },
+            "renderCpuDispatchMs": 0.317,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.07,
+              "std": 0.195,
+              "p95": 3.204
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 64,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 128,
+              "rippleTotalMB": 0.125,
+              "jsHeapUsedMB": 14.85,
+              "jsHeapTotalMB": 17.36
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.11,
+          "fpsStd": 0.01,
+          "frameTimeMs": 16.636,
+          "frameTimeStdMs": 0.003,
+          "cpuWorkMs": 0.978,
+          "rippleCpuMs": 0.456,
+          "rippleCpuStdMs": 0.036,
+          "rippleGpuMs": 0.663,
+          "rippleGpuStdMs": 0.0408,
+          "renderGpuMs": 3.088,
+          "renderGpuStdMs": 0.021,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 64,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 128,
+            "rippleTotalMB": 0.125,
+            "jsHeapUsedMB": 53.01,
+            "jsHeapTotalMB": 56.12
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 128,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.11,
+            "fpsMeanOfFrames": 60.2,
+            "fpsMin": 51.02,
+            "fpsMax": 71.94,
+            "frameTimeMs": {
+              "mean": 16.635,
+              "std": 0.619,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 1.47,
+            "rippleCpuMs": {
+              "mean": 0.543,
+              "std": 0.18,
+              "p95": 0.8
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.747,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.647,
+              "std": 0.302,
+              "p95": 4.052
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 128,
+              "solverType": "CPU",
+              "rippleHostKB": 192,
+              "rippleGpuKB": 64,
+              "rippleTotalMB": 0.25,
+              "jsHeapUsedMB": 15.19,
+              "jsHeapTotalMB": 16.8
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.08,
+            "fpsMeanOfFrames": 61.07,
+            "fpsMin": 40.32,
+            "fpsMax": 107.53,
+            "frameTimeMs": {
+              "mean": 16.643,
+              "std": 2.008,
+              "p95": 18.6
+            },
+            "cpuWorkMs": 1.403,
+            "rippleCpuMs": {
+              "mean": 0.635,
+              "std": 0.228,
+              "p95": 1
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.575,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.059,
+              "std": 2.871,
+              "p95": 4.711
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 128,
+              "solverType": "CPU",
+              "rippleHostKB": 192,
+              "rippleGpuKB": 64,
+              "rippleTotalMB": 0.25,
+              "jsHeapUsedMB": 15.45,
+              "jsHeapTotalMB": 16.8
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.13,
+            "fpsMeanOfFrames": 60.18,
+            "fpsMin": 56.82,
+            "fpsMax": 69.44,
+            "frameTimeMs": {
+              "mean": 16.63,
+              "std": 0.464,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 1.628,
+            "rippleCpuMs": {
+              "mean": 0.735,
+              "std": 0.356,
+              "p95": 1
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.688,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.536,
+              "std": 0.285,
+              "p95": 3.656
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 128,
+              "solverType": "CPU",
+              "rippleHostKB": 192,
+              "rippleGpuKB": 64,
+              "rippleTotalMB": 0.25,
+              "jsHeapUsedMB": 15.74,
+              "jsHeapTotalMB": 16.8
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.11,
+          "fpsStd": 0.03,
+          "frameTimeMs": 16.636,
+          "frameTimeStdMs": 0.007,
+          "cpuWorkMs": 1.5,
+          "rippleCpuMs": 0.638,
+          "rippleCpuStdMs": 0.096,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 3.747,
+          "renderGpuStdMs": 0.276,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 128,
+            "solverType": "CPU",
+            "rippleHostKB": 192,
+            "rippleGpuKB": 64,
+            "rippleTotalMB": 0.25,
+            "jsHeapUsedMB": 15.19,
+            "jsHeapTotalMB": 16.8
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 128,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.03,
+            "fpsMeanOfFrames": 60.03,
+            "fpsMin": 58.82,
+            "fpsMax": 61.73,
+            "frameTimeMs": {
+              "mean": 16.658,
+              "std": 0.152,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.665,
+            "rippleCpuMs": {
+              "mean": 0.315,
+              "std": 0.144,
+              "p95": 0.6
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.693,
+              "std": 0.084,
+              "p95": 0.855
+            },
+            "renderCpuDispatchMs": 0.223,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.126,
+              "std": 0.122,
+              "p95": 3.338
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 128,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 512,
+              "rippleTotalMB": 0.5,
+              "jsHeapUsedMB": 15.44,
+              "jsHeapTotalMB": 16.55
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.43,
+            "fpsMin": 43.48,
+            "fpsMax": 87.72,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 1.372,
+              "p95": 18.1
+            },
+            "cpuWorkMs": 0.632,
+            "rippleCpuMs": {
+              "mean": 0.328,
+              "std": 0.172,
+              "p95": 0.5
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.743,
+              "std": 0.156,
+              "p95": 0.996
+            },
+            "renderCpuDispatchMs": 0.173,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.567,
+              "std": 0.427,
+              "p95": 4.426
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 128,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 512,
+              "rippleTotalMB": 0.5,
+              "jsHeapUsedMB": 15.7,
+              "jsHeapTotalMB": 16.8
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.1,
+            "fpsMeanOfFrames": 60.12,
+            "fpsMin": 56.82,
+            "fpsMax": 65.79,
+            "frameTimeMs": {
+              "mean": 16.64,
+              "std": 0.32,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.595,
+            "rippleCpuMs": {
+              "mean": 0.277,
+              "std": 0.118,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.745,
+              "std": 0.305,
+              "p95": 0.996
+            },
+            "renderCpuDispatchMs": 0.178,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.008,
+              "std": 1.259,
+              "p95": 6.621
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 128,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 512,
+              "rippleTotalMB": 0.5,
+              "jsHeapUsedMB": 15.9,
+              "jsHeapTotalMB": 16.8
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.05,
+          "fpsStd": 0.04,
+          "frameTimeMs": 16.653,
+          "frameTimeStdMs": 0.012,
+          "cpuWorkMs": 0.631,
+          "rippleCpuMs": 0.307,
+          "rippleCpuStdMs": 0.027,
+          "rippleGpuMs": 0.727,
+          "rippleGpuStdMs": 0.0295,
+          "renderGpuMs": 3.567,
+          "renderGpuStdMs": 0.441,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 128,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 512,
+            "rippleTotalMB": 0.5,
+            "jsHeapUsedMB": 15.44,
+            "jsHeapTotalMB": 16.55
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 256,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.23,
+            "fpsMeanOfFrames": 60.33,
+            "fpsMin": 56.82,
+            "fpsMax": 78.74,
+            "frameTimeMs": {
+              "mean": 16.602,
+              "std": 0.62,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 2.718,
+            "rippleCpuMs": {
+              "mean": 1.393,
+              "std": 0.465,
+              "p95": 2.2
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 1.04,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.152,
+              "std": 0.633,
+              "p95": 4.777
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 16.44,
+              "jsHeapTotalMB": 17.49
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.14,
+            "fpsMeanOfFrames": 60.19,
+            "fpsMin": 57.14,
+            "fpsMax": 73.53,
+            "frameTimeMs": {
+              "mean": 16.628,
+              "std": 0.442,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 3.278,
+            "rippleCpuMs": {
+              "mean": 2.037,
+              "std": 0.445,
+              "p95": 2.9
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.952,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.582,
+              "std": 0.086,
+              "p95": 3.708
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 16.65,
+              "jsHeapTotalMB": 17.49
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.15,
+            "fpsMeanOfFrames": 60.19,
+            "fpsMin": 56.82,
+            "fpsMax": 70.42,
+            "frameTimeMs": {
+              "mean": 16.625,
+              "std": 0.384,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 3.248,
+            "rippleCpuMs": {
+              "mean": 1.95,
+              "std": 0.291,
+              "p95": 2.4
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 1.005,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.56,
+              "std": 0.086,
+              "p95": 3.694
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 16.87,
+              "jsHeapTotalMB": 17.74
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.17,
+          "fpsStd": 0.05,
+          "frameTimeMs": 16.618,
+          "frameTimeStdMs": 0.014,
+          "cpuWorkMs": 3.081,
+          "rippleCpuMs": 1.793,
+          "rippleCpuStdMs": 0.349,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 3.765,
+          "renderGpuStdMs": 0.336,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 16.44,
+            "jsHeapTotalMB": 17.49
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 256,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60,
+            "fpsMeanOfFrames": 60.01,
+            "fpsMin": 57.14,
+            "fpsMax": 62.89,
+            "frameTimeMs": {
+              "mean": 16.667,
+              "std": 0.265,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.538,
+            "rippleCpuMs": {
+              "mean": 0.235,
+              "std": 0.088,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.791,
+              "std": 0.103,
+              "p95": 0.96
+            },
+            "renderCpuDispatchMs": 0.163,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.237,
+              "std": 0.268,
+              "p95": 3.668
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.3,
+              "jsHeapTotalMB": 17.3
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.06,
+            "fpsMeanOfFrames": 60.07,
+            "fpsMin": 57.14,
+            "fpsMax": 63.29,
+            "frameTimeMs": {
+              "mean": 16.65,
+              "std": 0.228,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.563,
+            "rippleCpuMs": {
+              "mean": 0.277,
+              "std": 0.118,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.87,
+              "std": 0.212,
+              "p95": 0.998
+            },
+            "renderCpuDispatchMs": 0.153,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.294,
+              "std": 0.32,
+              "p95": 3.931
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.54,
+              "jsHeapTotalMB": 17.3
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.07,
+            "fpsMeanOfFrames": 60.08,
+            "fpsMin": 57.14,
+            "fpsMax": 63.29,
+            "frameTimeMs": {
+              "mean": 16.648,
+              "std": 0.242,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.507,
+            "rippleCpuMs": {
+              "mean": 0.253,
+              "std": 0.091,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.942,
+              "std": 0.11,
+              "p95": 1.099
+            },
+            "renderCpuDispatchMs": 0.135,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.646,
+              "std": 0.375,
+              "p95": 4.246
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.77,
+              "jsHeapTotalMB": 17.55
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.04,
+          "fpsStd": 0.04,
+          "frameTimeMs": 16.655,
+          "frameTimeStdMs": 0.01,
+          "cpuWorkMs": 0.536,
+          "rippleCpuMs": 0.255,
+          "rippleCpuStdMs": 0.021,
+          "rippleGpuMs": 0.8677,
+          "rippleGpuStdMs": 0.0755,
+          "renderGpuMs": 3.392,
+          "renderGpuStdMs": 0.222,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 16.3,
+            "jsHeapTotalMB": 17.3
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 512,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.28,
+            "fpsMeanOfFrames": 60.41,
+            "fpsMin": 55.56,
+            "fpsMax": 81.3,
+            "frameTimeMs": {
+              "mean": 16.588,
+              "std": 0.709,
+              "p95": 17.3
+            },
+            "cpuWorkMs": 5.793,
+            "rippleCpuMs": {
+              "mean": 4.9,
+              "std": 1.424,
+              "p95": 6.4
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.693,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.122,
+              "std": 0.335,
+              "p95": 4.782
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 512,
+              "solverType": "CPU",
+              "rippleHostKB": 3072,
+              "rippleGpuKB": 1024,
+              "rippleTotalMB": 4,
+              "jsHeapUsedMB": 19.54,
+              "jsHeapTotalMB": 20.3
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.37,
+            "fpsMeanOfFrames": 60.7,
+            "fpsMin": 55.56,
+            "fpsMax": 104.17,
+            "frameTimeMs": {
+              "mean": 16.563,
+              "std": 0.962,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 5.332,
+            "rippleCpuMs": {
+              "mean": 4.68,
+              "std": 1.265,
+              "p95": 6.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.502,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.032,
+              "std": 0.535,
+              "p95": 4.832
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 512,
+              "solverType": "CPU",
+              "rippleHostKB": 3072,
+              "rippleGpuKB": 1024,
+              "rippleTotalMB": 4,
+              "jsHeapUsedMB": 19.74,
+              "jsHeapTotalMB": 20.55
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.36,
+            "fpsMeanOfFrames": 60.61,
+            "fpsMin": 56.82,
+            "fpsMax": 94.34,
+            "frameTimeMs": {
+              "mean": 16.568,
+              "std": 0.927,
+              "p95": 17.5
+            },
+            "cpuWorkMs": 5.633,
+            "rippleCpuMs": {
+              "mean": 4.672,
+              "std": 1.677,
+              "p95": 7
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.745,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.212,
+              "std": 0.469,
+              "p95": 4.925
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 512,
+              "solverType": "CPU",
+              "rippleHostKB": 3072,
+              "rippleGpuKB": 1024,
+              "rippleTotalMB": 4,
+              "jsHeapUsedMB": 19.95,
+              "jsHeapTotalMB": 20.8
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.34,
+          "fpsStd": 0.05,
+          "frameTimeMs": 16.573,
+          "frameTimeStdMs": 0.013,
+          "cpuWorkMs": 5.586,
+          "rippleCpuMs": 4.751,
+          "rippleCpuStdMs": 0.129,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 4.122,
+          "renderGpuStdMs": 0.09,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 512,
+            "solverType": "CPU",
+            "rippleHostKB": 3072,
+            "rippleGpuKB": 1024,
+            "rippleTotalMB": 4,
+            "jsHeapUsedMB": 19.54,
+            "jsHeapTotalMB": 20.3
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 512,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.04,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 58.14,
+            "fpsMax": 62.5,
+            "frameTimeMs": {
+              "mean": 16.655,
+              "std": 0.205,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.503,
+            "rippleCpuMs": {
+              "mean": 0.247,
+              "std": 0.127,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.423,
+              "std": 0.233,
+              "p95": 1.759
+            },
+            "renderCpuDispatchMs": 0.138,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.419,
+              "std": 0.301,
+              "p95": 3.945
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 512,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 8192,
+              "rippleTotalMB": 8,
+              "jsHeapUsedMB": 18.78,
+              "jsHeapTotalMB": 19.8
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.04,
+            "fpsMeanOfFrames": 60.06,
+            "fpsMin": 56.82,
+            "fpsMax": 64.52,
+            "frameTimeMs": {
+              "mean": 16.655,
+              "std": 0.314,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.58,
+            "rippleCpuMs": {
+              "mean": 0.288,
+              "std": 0.118,
+              "p95": 0.5
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.6,
+              "std": 0.43,
+              "p95": 2.168
+            },
+            "renderCpuDispatchMs": 0.153,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.923,
+              "std": 0.506,
+              "p95": 4.586
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 512,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 8192,
+              "rippleTotalMB": 8,
+              "jsHeapUsedMB": 19,
+              "jsHeapTotalMB": 20.05
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.07,
+            "fpsMin": 57.8,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.653,
+              "std": 0.302,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.535,
+            "rippleCpuMs": {
+              "mean": 0.263,
+              "std": 0.107,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.44,
+              "std": 0.323,
+              "p95": 2.107
+            },
+            "renderCpuDispatchMs": 0.162,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.785,
+              "std": 0.528,
+              "p95": 4.656
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 512,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 8192,
+              "rippleTotalMB": 8,
+              "jsHeapUsedMB": 19.23,
+              "jsHeapTotalMB": 20.3
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.04,
+          "fpsStd": 0.01,
+          "frameTimeMs": 16.654,
+          "frameTimeStdMs": 0.001,
+          "cpuWorkMs": 0.539,
+          "rippleCpuMs": 0.266,
+          "rippleCpuStdMs": 0.021,
+          "rippleGpuMs": 1.4877,
+          "rippleGpuStdMs": 0.0977,
+          "renderGpuMs": 3.709,
+          "renderGpuStdMs": 0.26,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 512,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 8192,
+            "rippleTotalMB": 8,
+            "jsHeapUsedMB": 18.78,
+            "jsHeapTotalMB": 19.8
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 1024,
+        "runs": [
+          {
+            "framesMeasured": 25,
+            "avgFps": 55.49,
+            "fpsMeanOfFrames": 153.7,
+            "fpsMin": 37.04,
+            "fpsMax": 2500,
+            "frameTimeMs": {
+              "mean": 18.02,
+              "std": 5.498,
+              "p95": 24.7
+            },
+            "cpuWorkMs": 17.96,
+            "rippleCpuMs": {
+              "mean": 16.344,
+              "std": 4.541,
+              "p95": 23.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 1.488,
+            "renderGpuMs": {
+              "count": 25,
+              "mean": 6.324,
+              "std": 1.641,
+              "p95": 7.938
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 1024,
+              "solverType": "CPU",
+              "rippleHostKB": 12288,
+              "rippleGpuKB": 4096,
+              "rippleTotalMB": 16,
+              "jsHeapUsedMB": 31.5,
+              "jsHeapTotalMB": 32.55
+            }
+          },
+          {
+            "framesMeasured": 25,
+            "avgFps": 52.47,
+            "fpsMeanOfFrames": 151.1,
+            "fpsMin": 35.46,
+            "fpsMax": 2500,
+            "frameTimeMs": {
+              "mean": 19.06,
+              "std": 5.868,
+              "p95": 25.6
+            },
+            "cpuWorkMs": 19.104,
+            "rippleCpuMs": {
+              "mean": 17.376,
+              "std": 4.848,
+              "p95": 23
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 1.64,
+            "renderGpuMs": {
+              "count": 25,
+              "mean": 5.337,
+              "std": 1.06,
+              "p95": 6.88
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 1024,
+              "solverType": "CPU",
+              "rippleHostKB": 12288,
+              "rippleGpuKB": 4096,
+              "rippleTotalMB": 16,
+              "jsHeapUsedMB": 31.6,
+              "jsHeapTotalMB": 32.55
+            }
+          },
+          {
+            "framesMeasured": 25,
+            "avgFps": 54.53,
+            "fpsMeanOfFrames": 153.81,
+            "fpsMin": 31.85,
+            "fpsMax": 2500,
+            "frameTimeMs": {
+              "mean": 18.34,
+              "std": 6.195,
+              "p95": 25.1
+            },
+            "cpuWorkMs": 18.164,
+            "rippleCpuMs": {
+              "mean": 16.316,
+              "std": 5.895,
+              "p95": 23.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 1.704,
+            "renderGpuMs": {
+              "count": 25,
+              "mean": 5.353,
+              "std": 0.894,
+              "p95": 7.259
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 1024,
+              "solverType": "CPU",
+              "rippleHostKB": 12288,
+              "rippleGpuKB": 4096,
+              "rippleTotalMB": 16,
+              "jsHeapUsedMB": 31.69,
+              "jsHeapTotalMB": 32.55
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 54.16,
+          "fpsStd": 1.54,
+          "frameTimeMs": 18.473,
+          "frameTimeStdMs": 0.533,
+          "cpuWorkMs": 18.409,
+          "rippleCpuMs": 16.679,
+          "rippleCpuStdMs": 0.604,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 5.671,
+          "renderGpuStdMs": 0.565,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 1024,
+            "solverType": "CPU",
+            "rippleHostKB": 12288,
+            "rippleGpuKB": 4096,
+            "rippleTotalMB": 16,
+            "jsHeapUsedMB": 31.5,
+            "jsHeapTotalMB": 32.55
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 1024,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.07,
+            "fpsMeanOfFrames": 60.08,
+            "fpsMin": 56.18,
+            "fpsMax": 63.29,
+            "frameTimeMs": {
+              "mean": 16.648,
+              "std": 0.286,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.577,
+            "rippleCpuMs": {
+              "mean": 0.29,
+              "std": 0.108,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 3.632,
+              "std": 0.445,
+              "p95": 4.566
+            },
+            "renderCpuDispatchMs": 0.158,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.165,
+              "std": 0.196,
+              "p95": 3.477
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 1024,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 32768,
+              "rippleTotalMB": 32,
+              "jsHeapUsedMB": 28.55,
+              "jsHeapTotalMB": 29.61
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.08,
+            "fpsMin": 57.47,
+            "fpsMax": 63.29,
+            "frameTimeMs": {
+              "mean": 16.652,
+              "std": 0.319,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.552,
+            "rippleCpuMs": {
+              "mean": 0.277,
+              "std": 0.138,
+              "p95": 0.5
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 3.384,
+              "std": 0.729,
+              "p95": 4.737
+            },
+            "renderCpuDispatchMs": 0.15,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.183,
+              "std": 0.264,
+              "p95": 3.474
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 1024,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 32768,
+              "rippleTotalMB": 32,
+              "jsHeapUsedMB": 28.78,
+              "jsHeapTotalMB": 29.61
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.04,
+            "fpsMeanOfFrames": 60.08,
+            "fpsMin": 56.5,
+            "fpsMax": 63.69,
+            "frameTimeMs": {
+              "mean": 16.655,
+              "std": 0.432,
+              "p95": 17.4
+            },
+            "cpuWorkMs": 0.582,
+            "rippleCpuMs": {
+              "mean": 0.298,
+              "std": 0.147,
+              "p95": 0.5
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 3.556,
+              "std": 0.744,
+              "p95": 5.067
+            },
+            "renderCpuDispatchMs": 0.163,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.372,
+              "std": 0.413,
+              "p95": 4.241
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 1024,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 32768,
+              "rippleTotalMB": 32,
+              "jsHeapUsedMB": 28.28,
+              "jsHeapTotalMB": 29.11
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.05,
+          "fpsStd": 0.02,
+          "frameTimeMs": 16.652,
+          "frameTimeStdMs": 0.004,
+          "cpuWorkMs": 0.57,
+          "rippleCpuMs": 0.288,
+          "rippleCpuStdMs": 0.011,
+          "rippleGpuMs": 3.524,
+          "rippleGpuStdMs": 0.1271,
+          "renderGpuMs": 3.24,
+          "renderGpuStdMs": 0.115,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 1024,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 32768,
+            "rippleTotalMB": 32,
+            "jsHeapUsedMB": 28.55,
+            "jsHeapTotalMB": 29.61
+          }
+        }
+      }
+    ],
+    "experimentC_MeshResolution": [
+      {
+        "meshSegments": 64,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.04,
+            "fpsMin": 58.48,
+            "fpsMax": 61.73,
+            "frameTimeMs": {
+              "mean": 16.66,
+              "std": 0.24,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.323,
+            "rippleCpuMs": {
+              "mean": 0.003,
+              "std": 0.018,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.21,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.156,
+              "std": 0.585,
+              "p95": 4.304
+            },
+            "memory": {
+              "meshSegments": 64,
+              "vertexCount": 4225,
+              "triangleCount": 8192,
+              "meshGeometryMB": 0.1758,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 28.47,
+              "jsHeapTotalMB": 31.04
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.04,
+            "fpsMeanOfFrames": 60.06,
+            "fpsMin": 57.47,
+            "fpsMax": 62.89,
+            "frameTimeMs": {
+              "mean": 16.655,
+              "std": 0.259,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.372,
+            "rippleCpuMs": {
+              "mean": 0.003,
+              "std": 0.018,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.257,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.468,
+              "std": 0.501,
+              "p95": 4.344
+            },
+            "memory": {
+              "meshSegments": 64,
+              "vertexCount": 4225,
+              "triangleCount": 8192,
+              "meshGeometryMB": 0.1758,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 11.75,
+              "jsHeapTotalMB": 12.52
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.04,
+            "fpsMin": 57.8,
+            "fpsMax": 62.89,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 0.303,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.365,
+            "rippleCpuMs": {
+              "mean": 0.003,
+              "std": 0.018,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0.001,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.225,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.173,
+              "std": 0.612,
+              "p95": 4.189
+            },
+            "memory": {
+              "meshSegments": 64,
+              "vertexCount": 4225,
+              "triangleCount": 8192,
+              "meshGeometryMB": 0.1758,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 11.93,
+              "jsHeapTotalMB": 12.52
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.03,
+          "fpsStd": 0.01,
+          "frameTimeMs": 16.659,
+          "frameTimeStdMs": 0.004,
+          "cpuWorkMs": 0.353,
+          "rippleCpuMs": 0.003,
+          "rippleCpuStdMs": 0,
+          "rippleGpuMs": 0,
+          "rippleGpuStdMs": 0,
+          "renderGpuMs": 3.266,
+          "renderGpuStdMs": 0.175,
+          "memory": {
+            "meshSegments": 64,
+            "vertexCount": 4225,
+            "triangleCount": 8192,
+            "meshGeometryMB": 0.1758,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 28.47,
+            "jsHeapTotalMB": 31.04
+          }
+        }
+      },
+      {
+        "meshSegments": 128,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 56.18,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.66,
+              "std": 0.363,
+              "p95": 17.3
+            },
+            "cpuWorkMs": 0.382,
+            "rippleCpuMs": {
+              "mean": 0.005,
+              "std": 0.022,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.247,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.369,
+              "std": 0.626,
+              "p95": 5.113
+            },
+            "memory": {
+              "meshSegments": 128,
+              "vertexCount": 16641,
+              "triangleCount": 32768,
+              "meshGeometryMB": 0.6953,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 14.83,
+              "jsHeapTotalMB": 16.49
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.01,
+            "fpsMeanOfFrames": 60.03,
+            "fpsMin": 56.5,
+            "fpsMax": 63.29,
+            "frameTimeMs": {
+              "mean": 16.665,
+              "std": 0.326,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.375,
+            "rippleCpuMs": {
+              "mean": 0.007,
+              "std": 0.025,
+              "p95": 0.1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.253,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.016,
+              "std": 0.748,
+              "p95": 5.02
+            },
+            "memory": {
+              "meshSegments": 128,
+              "vertexCount": 16641,
+              "triangleCount": 32768,
+              "meshGeometryMB": 0.6953,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 15.01,
+              "jsHeapTotalMB": 16.49
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 57.14,
+            "fpsMax": 62.89,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 0.36,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 0.383,
+            "rippleCpuMs": {
+              "mean": 0.003,
+              "std": 0.018,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.263,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.22,
+              "std": 0.669,
+              "p95": 5.145
+            },
+            "memory": {
+              "meshSegments": 128,
+              "vertexCount": 16641,
+              "triangleCount": 32768,
+              "meshGeometryMB": 0.6953,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 15.19,
+              "jsHeapTotalMB": 16.49
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.02,
+          "fpsStd": 0.01,
+          "frameTimeMs": 16.662,
+          "frameTimeStdMs": 0.003,
+          "cpuWorkMs": 0.38,
+          "rippleCpuMs": 0.005,
+          "rippleCpuStdMs": 0.002,
+          "rippleGpuMs": 0,
+          "rippleGpuStdMs": 0,
+          "renderGpuMs": 4.202,
+          "renderGpuStdMs": 0.177,
+          "memory": {
+            "meshSegments": 128,
+            "vertexCount": 16641,
+            "triangleCount": 32768,
+            "meshGeometryMB": 0.6953,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 14.83,
+            "jsHeapTotalMB": 16.49
+          }
+        }
+      },
+      {
+        "meshSegments": 256,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.01,
+            "fpsMeanOfFrames": 60.03,
+            "fpsMin": 57.8,
+            "fpsMax": 62.89,
+            "frameTimeMs": {
+              "mean": 16.665,
+              "std": 0.312,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 0.418,
+            "rippleCpuMs": {
+              "mean": 0.01,
+              "std": 0.03,
+              "p95": 0.1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.27,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.647,
+              "std": 1.019,
+              "p95": 6.279
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 25.32,
+              "jsHeapTotalMB": 27.94
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.03,
+            "fpsMeanOfFrames": 60.09,
+            "fpsMin": 56.18,
+            "fpsMax": 64.94,
+            "frameTimeMs": {
+              "mean": 16.658,
+              "std": 0.511,
+              "p95": 17.6
+            },
+            "cpuWorkMs": 0.452,
+            "rippleCpuMs": {
+              "mean": 0.008,
+              "std": 0.028,
+              "p95": 0.1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.298,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 5.101,
+              "std": 0.919,
+              "p95": 6.371
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 25.5,
+              "jsHeapTotalMB": 27.94
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.01,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 56.18,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.663,
+              "std": 0.401,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 0.37,
+            "rippleCpuMs": {
+              "mean": 0.008,
+              "std": 0.033,
+              "p95": 0.1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.235,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.903,
+              "std": 0.829,
+              "p95": 5.952
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 25.7,
+              "jsHeapTotalMB": 27.94
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.02,
+          "fpsStd": 0.01,
+          "frameTimeMs": 16.662,
+          "frameTimeStdMs": 0.004,
+          "cpuWorkMs": 0.413,
+          "rippleCpuMs": 0.009,
+          "rippleCpuStdMs": 0.001,
+          "rippleGpuMs": 0,
+          "rippleGpuStdMs": 0,
+          "renderGpuMs": 4.884,
+          "renderGpuStdMs": 0.228,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 25.32,
+            "jsHeapTotalMB": 27.94
+          }
+        }
+      },
+      {
+        "meshSegments": 384,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.03,
+            "fpsMeanOfFrames": 60.1,
+            "fpsMin": 55.56,
+            "fpsMax": 65.79,
+            "frameTimeMs": {
+              "mean": 16.658,
+              "std": 0.555,
+              "p95": 17.8
+            },
+            "cpuWorkMs": 0.387,
+            "rippleCpuMs": {
+              "mean": 0.008,
+              "std": 0.028,
+              "p95": 0.1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0.002,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.247,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 5.32,
+              "std": 0.764,
+              "p95": 6.221
+            },
+            "memory": {
+              "meshSegments": 384,
+              "vertexCount": 148225,
+              "triangleCount": 294912,
+              "meshGeometryMB": 7.8985,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 23.81,
+              "jsHeapTotalMB": 27.2
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.08,
+            "fpsMeanOfFrames": 60.12,
+            "fpsMin": 55.56,
+            "fpsMax": 64.94,
+            "frameTimeMs": {
+              "mean": 16.645,
+              "std": 0.447,
+              "p95": 17.3
+            },
+            "cpuWorkMs": 0.39,
+            "rippleCpuMs": {
+              "mean": 0.005,
+              "std": 0.022,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.263,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.888,
+              "std": 0.63,
+              "p95": 5.864
+            },
+            "memory": {
+              "meshSegments": 384,
+              "vertexCount": 148225,
+              "triangleCount": 294912,
+              "meshGeometryMB": 7.8985,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 24,
+              "jsHeapTotalMB": 27.2
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 54.95,
+            "fpsMax": 66.23,
+            "frameTimeMs": {
+              "mean": 16.667,
+              "std": 0.502,
+              "p95": 17.5
+            },
+            "cpuWorkMs": 0.418,
+            "rippleCpuMs": {
+              "mean": 0.01,
+              "std": 0.035,
+              "p95": 0.1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.275,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 5.476,
+              "std": 0.725,
+              "p95": 6.753
+            },
+            "memory": {
+              "meshSegments": 384,
+              "vertexCount": 148225,
+              "triangleCount": 294912,
+              "meshGeometryMB": 7.8985,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 24.18,
+              "jsHeapTotalMB": 27.45
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.04,
+          "fpsStd": 0.04,
+          "frameTimeMs": 16.657,
+          "frameTimeStdMs": 0.011,
+          "cpuWorkMs": 0.398,
+          "rippleCpuMs": 0.008,
+          "rippleCpuStdMs": 0.003,
+          "rippleGpuMs": 0,
+          "rippleGpuStdMs": 0,
+          "renderGpuMs": 5.228,
+          "renderGpuStdMs": 0.305,
+          "memory": {
+            "meshSegments": 384,
+            "vertexCount": 148225,
+            "triangleCount": 294912,
+            "meshGeometryMB": 7.8985,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 23.81,
+            "jsHeapTotalMB": 27.2
+          }
+        }
+      },
+      {
+        "meshSegments": 512,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 55.25,
+            "fpsMax": 63.69,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 0.374,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.375,
+            "rippleCpuMs": {
+              "mean": 0.002,
+              "std": 0.013,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.253,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 6.118,
+              "std": 0.642,
+              "p95": 7.052
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 35.9,
+              "jsHeapTotalMB": 40.78
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.03,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 57.47,
+            "fpsMax": 62.89,
+            "frameTimeMs": {
+              "mean": 16.658,
+              "std": 0.282,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.373,
+            "rippleCpuMs": {
+              "mean": 0.002,
+              "std": 0.013,
+              "p95": 0
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.255,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 5.832,
+              "std": 0.489,
+              "p95": 6.543
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 36.08,
+              "jsHeapTotalMB": 40.78
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.08,
+            "fpsMin": 57.14,
+            "fpsMax": 64.52,
+            "frameTimeMs": {
+              "mean": 16.653,
+              "std": 0.361,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.367,
+            "rippleCpuMs": {
+              "mean": 0.008,
+              "std": 0.028,
+              "p95": 0.1
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0,
+              "std": 0,
+              "p95": 0
+            },
+            "renderCpuDispatchMs": 0.235,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 5.764,
+              "std": 0.563,
+              "p95": 6.575
+            },
+            "memory": {
+              "meshSegments": 512,
+              "vertexCount": 263169,
+              "triangleCount": 524288,
+              "meshGeometryMB": 14.0313,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 36.26,
+              "jsHeapTotalMB": 40.78
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.03,
+          "fpsStd": 0.02,
+          "frameTimeMs": 16.658,
+          "frameTimeStdMs": 0.005,
+          "cpuWorkMs": 0.372,
+          "rippleCpuMs": 0.004,
+          "rippleCpuStdMs": 0.003,
+          "rippleGpuMs": 0,
+          "rippleGpuStdMs": 0,
+          "renderGpuMs": 5.905,
+          "renderGpuStdMs": 0.188,
+          "memory": {
+            "meshSegments": 512,
+            "vertexCount": 263169,
+            "triangleCount": 524288,
+            "meshGeometryMB": 14.0313,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 35.9,
+            "jsHeapTotalMB": 40.78
+          }
+        }
+      }
+    ],
+    "experimentD_Damping": [
+      {
+        "damping": 0.9,
+        "gridSize": 256,
+        "runs": [
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 32,
+            "secondsTo1PctEnergy": 0.533,
+            "stepsTo01PctEnergy": 60,
+            "secondsTo01PctEnergy": 1,
+            "finalEnergy": 4.7214e-54,
+            "finalPeak": 3.1628e-29,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 32,
+            "secondsTo1PctEnergy": 0.533,
+            "stepsTo01PctEnergy": 60,
+            "secondsTo01PctEnergy": 1,
+            "finalEnergy": 4.7214e-54,
+            "finalPeak": 3.1628e-29,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 32,
+            "secondsTo1PctEnergy": 0.533,
+            "stepsTo01PctEnergy": 60,
+            "secondsTo01PctEnergy": 1,
+            "finalEnergy": 4.7214e-54,
+            "finalPeak": 3.1628e-29,
+            "unstable": false
+          }
+        ],
+        "sampleRun": {
+          "e0": 71.0061,
+          "h0": 0.7945,
+          "stepsTo1PctEnergy": 32,
+          "secondsTo1PctEnergy": 0.533,
+          "stepsTo01PctEnergy": 60,
+          "secondsTo01PctEnergy": 1,
+          "finalEnergy": 4.7214e-54,
+          "finalPeak": 3.1628e-29,
+          "unstable": false
+        }
+      },
+      {
+        "damping": 0.95,
+        "gridSize": 256,
+        "runs": [
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 73,
+            "secondsTo1PctEnergy": 1.217,
+            "stepsTo01PctEnergy": 124,
+            "secondsTo01PctEnergy": 2.067,
+            "finalEnergy": 7.0827e-26,
+            "finalPeak": 3.539e-15,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 73,
+            "secondsTo1PctEnergy": 1.217,
+            "stepsTo01PctEnergy": 124,
+            "secondsTo01PctEnergy": 2.067,
+            "finalEnergy": 7.0827e-26,
+            "finalPeak": 3.539e-15,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 73,
+            "secondsTo1PctEnergy": 1.217,
+            "stepsTo01PctEnergy": 124,
+            "secondsTo01PctEnergy": 2.067,
+            "finalEnergy": 7.0827e-26,
+            "finalPeak": 3.539e-15,
+            "unstable": false
+          }
+        ],
+        "sampleRun": {
+          "e0": 71.0061,
+          "h0": 0.7945,
+          "stepsTo1PctEnergy": 73,
+          "secondsTo1PctEnergy": 1.217,
+          "stepsTo01PctEnergy": 124,
+          "secondsTo01PctEnergy": 2.067,
+          "finalEnergy": 7.0827e-26,
+          "finalPeak": 3.539e-15,
+          "unstable": false
+        }
+      },
+      {
+        "damping": 0.98,
+        "gridSize": 256,
+        "runs": [
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 196,
+            "secondsTo1PctEnergy": 3.267,
+            "stepsTo01PctEnergy": 311,
+            "secondsTo01PctEnergy": 5.183,
+            "finalEnergy": 1.1259e-9,
+            "finalPeak": 4.821e-7,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 196,
+            "secondsTo1PctEnergy": 3.267,
+            "stepsTo01PctEnergy": 311,
+            "secondsTo01PctEnergy": 5.183,
+            "finalEnergy": 1.1259e-9,
+            "finalPeak": 4.821e-7,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 196,
+            "secondsTo1PctEnergy": 3.267,
+            "stepsTo01PctEnergy": 311,
+            "secondsTo01PctEnergy": 5.183,
+            "finalEnergy": 1.1259e-9,
+            "finalPeak": 4.821e-7,
+            "unstable": false
+          }
+        ],
+        "sampleRun": {
+          "e0": 71.0061,
+          "h0": 0.7945,
+          "stepsTo1PctEnergy": 196,
+          "secondsTo1PctEnergy": 3.267,
+          "stepsTo01PctEnergy": 311,
+          "secondsTo01PctEnergy": 5.183,
+          "finalEnergy": 1.1259e-9,
+          "finalPeak": 4.821e-7,
+          "unstable": false
+        }
+      },
+      {
+        "damping": 0.99,
+        "gridSize": 256,
+        "runs": [
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 382,
+            "secondsTo1PctEnergy": 6.367,
+            "stepsTo01PctEnergy": 617,
+            "secondsTo01PctEnergy": 10.283,
+            "finalEnergy": 0.0002281,
+            "finalPeak": 0.00019402,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 382,
+            "secondsTo1PctEnergy": 6.367,
+            "stepsTo01PctEnergy": 617,
+            "secondsTo01PctEnergy": 10.283,
+            "finalEnergy": 0.0002281,
+            "finalPeak": 0.00019402,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 382,
+            "secondsTo1PctEnergy": 6.367,
+            "stepsTo01PctEnergy": 617,
+            "secondsTo01PctEnergy": 10.283,
+            "finalEnergy": 0.0002281,
+            "finalPeak": 0.00019402,
+            "unstable": false
+          }
+        ],
+        "sampleRun": {
+          "e0": 71.0061,
+          "h0": 0.7945,
+          "stepsTo1PctEnergy": 382,
+          "secondsTo1PctEnergy": 6.367,
+          "stepsTo01PctEnergy": 617,
+          "secondsTo01PctEnergy": 10.283,
+          "finalEnergy": 0.0002281,
+          "finalPeak": 0.00019402,
+          "unstable": false
+        }
+      },
+      {
+        "damping": 0.995,
+        "gridSize": 256,
+        "runs": [
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 757,
+            "secondsTo1PctEnergy": 12.617,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 0.079109,
+            "finalPeak": 0.0043708,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 757,
+            "secondsTo1PctEnergy": 12.617,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 0.079109,
+            "finalPeak": 0.0043708,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": 757,
+            "secondsTo1PctEnergy": 12.617,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 0.079109,
+            "finalPeak": 0.0043708,
+            "unstable": false
+          }
+        ],
+        "sampleRun": {
+          "e0": 71.0061,
+          "h0": 0.7945,
+          "stepsTo1PctEnergy": 757,
+          "secondsTo1PctEnergy": 12.617,
+          "stepsTo01PctEnergy": null,
+          "secondsTo01PctEnergy": null,
+          "finalEnergy": 0.079109,
+          "finalPeak": 0.0043708,
+          "unstable": false
+        }
+      },
+      {
+        "damping": 0.999,
+        "gridSize": 256,
+        "runs": [
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": null,
+            "secondsTo1PctEnergy": null,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 13.081,
+            "finalPeak": 0.041601,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": null,
+            "secondsTo1PctEnergy": null,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 13.081,
+            "finalPeak": 0.041601,
+            "unstable": false
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": null,
+            "secondsTo1PctEnergy": null,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 13.081,
+            "finalPeak": 0.041601,
+            "unstable": false
+          }
+        ],
+        "sampleRun": {
+          "e0": 71.0061,
+          "h0": 0.7945,
+          "stepsTo1PctEnergy": null,
+          "secondsTo1PctEnergy": null,
+          "stepsTo01PctEnergy": null,
+          "secondsTo01PctEnergy": null,
+          "finalEnergy": 13.081,
+          "finalPeak": 0.041601,
+          "unstable": false
+        }
+      },
+      {
+        "damping": 1.005,
+        "gridSize": 256,
+        "runs": [
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": null,
+            "secondsTo1PctEnergy": null,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 266420,
+            "finalPeak": 10.027,
+            "unstable": true
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": null,
+            "secondsTo1PctEnergy": null,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 266420,
+            "finalPeak": 10.027,
+            "unstable": true
+          },
+          {
+            "e0": 71.0061,
+            "h0": 0.7945,
+            "stepsTo1PctEnergy": null,
+            "secondsTo1PctEnergy": null,
+            "stepsTo01PctEnergy": null,
+            "secondsTo01PctEnergy": null,
+            "finalEnergy": 266420,
+            "finalPeak": 10.027,
+            "unstable": true
+          }
+        ],
+        "sampleRun": {
+          "e0": 71.0061,
+          "h0": 0.7945,
+          "stepsTo1PctEnergy": null,
+          "secondsTo1PctEnergy": null,
+          "stepsTo01PctEnergy": null,
+          "secondsTo01PctEnergy": null,
+          "finalEnergy": 266420,
+          "finalPeak": 10.027,
+          "unstable": true
+        }
+      }
+    ],
+    "experimentE_RippleSources": [
+      {
+        "solverType": "CPU",
+        "gridSize": 256,
+        "sourceCount": 1,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.18,
+            "fpsMeanOfFrames": 60.24,
+            "fpsMin": 57.14,
+            "fpsMax": 73.53,
+            "frameTimeMs": {
+              "mean": 16.617,
+              "std": 0.475,
+              "p95": 17
+            },
+            "cpuWorkMs": 3.13,
+            "rippleCpuMs": {
+              "mean": 1.948,
+              "std": 0.551,
+              "p95": 3.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.927,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.539,
+              "std": 0.348,
+              "p95": 3.66
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 15.87,
+              "jsHeapTotalMB": 17.36
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.14,
+            "fpsMeanOfFrames": 60.18,
+            "fpsMin": 56.82,
+            "fpsMax": 69.93,
+            "frameTimeMs": {
+              "mean": 16.627,
+              "std": 0.411,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 2.767,
+            "rippleCpuMs": {
+              "mean": 1.412,
+              "std": 0.595,
+              "p95": 2.5
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 1.103,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.942,
+              "std": 0.419,
+              "p95": 4.824
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 16.09,
+              "jsHeapTotalMB": 17.36
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.16,
+            "fpsMeanOfFrames": 60.22,
+            "fpsMin": 56.18,
+            "fpsMax": 71.43,
+            "frameTimeMs": {
+              "mean": 16.623,
+              "std": 0.523,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 2.567,
+            "rippleCpuMs": {
+              "mean": 1.257,
+              "std": 0.547,
+              "p95": 2.7
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 1.02,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.149,
+              "std": 0.515,
+              "p95": 5.152
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 16.3,
+              "jsHeapTotalMB": 17.36
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.16,
+          "fpsStd": 0.02,
+          "frameTimeMs": 16.622,
+          "frameTimeStdMs": 0.005,
+          "cpuWorkMs": 2.821,
+          "rippleCpuMs": 1.539,
+          "rippleCpuStdMs": 0.363,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 3.877,
+          "renderGpuStdMs": 0.31,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 15.87,
+            "jsHeapTotalMB": 17.36
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 256,
+        "sourceCount": 1,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.04,
+            "fpsMin": 57.14,
+            "fpsMax": 63.69,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 0.341,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 0.588,
+            "rippleCpuMs": {
+              "mean": 0.302,
+              "std": 0.098,
+              "p95": 0.5
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.88,
+              "std": 0.402,
+              "p95": 1.271
+            },
+            "renderCpuDispatchMs": 0.172,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.955,
+              "std": 1.129,
+              "p95": 6.262
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 15.93,
+              "jsHeapTotalMB": 16.86
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.07,
+            "fpsMeanOfFrames": 60.1,
+            "fpsMin": 56.5,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.647,
+              "std": 0.331,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.637,
+            "rippleCpuMs": {
+              "mean": 0.318,
+              "std": 0.143,
+              "p95": 0.6
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.101,
+              "std": 0.554,
+              "p95": 2.473
+            },
+            "renderCpuDispatchMs": 0.19,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.767,
+              "std": 0.503,
+              "p95": 4.805
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.15,
+              "jsHeapTotalMB": 17.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.07,
+            "fpsMeanOfFrames": 60.08,
+            "fpsMin": 58.48,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.648,
+              "std": 0.253,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.593,
+            "rippleCpuMs": {
+              "mean": 0.277,
+              "std": 0.096,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.929,
+              "std": 0.186,
+              "p95": 1.181
+            },
+            "renderCpuDispatchMs": 0.183,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.639,
+              "std": 0.822,
+              "p95": 5.118
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.42,
+              "jsHeapTotalMB": 17.36
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.05,
+          "fpsStd": 0.03,
+          "frameTimeMs": 16.652,
+          "frameTimeStdMs": 0.008,
+          "cpuWorkMs": 0.606,
+          "rippleCpuMs": 0.299,
+          "rippleCpuStdMs": 0.021,
+          "rippleGpuMs": 0.97,
+          "rippleGpuStdMs": 0.1161,
+          "renderGpuMs": 3.787,
+          "renderGpuStdMs": 0.159,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 15.93,
+            "jsHeapTotalMB": 16.86
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 256,
+        "sourceCount": 5,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.13,
+            "fpsMeanOfFrames": 60.16,
+            "fpsMin": 56.82,
+            "fpsMax": 67.57,
+            "frameTimeMs": {
+              "mean": 16.63,
+              "std": 0.375,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 2.66,
+            "rippleCpuMs": {
+              "mean": 1.453,
+              "std": 0.634,
+              "p95": 2.4
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.925,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.099,
+              "std": 0.558,
+              "p95": 5.293
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 17.44,
+              "jsHeapTotalMB": 18.61
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.17,
+            "fpsMeanOfFrames": 60.22,
+            "fpsMin": 56.18,
+            "fpsMax": 70.92,
+            "frameTimeMs": {
+              "mean": 16.62,
+              "std": 0.451,
+              "p95": 17
+            },
+            "cpuWorkMs": 2.332,
+            "rippleCpuMs": {
+              "mean": 1.22,
+              "std": 0.419,
+              "p95": 1.9
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.888,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.353,
+              "std": 0.748,
+              "p95": 5.753
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 17.66,
+              "jsHeapTotalMB": 18.86
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.16,
+            "fpsMeanOfFrames": 60.22,
+            "fpsMin": 56.18,
+            "fpsMax": 71.43,
+            "frameTimeMs": {
+              "mean": 16.623,
+              "std": 0.535,
+              "p95": 17.4
+            },
+            "cpuWorkMs": 2.35,
+            "rippleCpuMs": {
+              "mean": 1.235,
+              "std": 0.517,
+              "p95": 2.2
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.873,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.498,
+              "std": 0.503,
+              "p95": 5.289
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 17.88,
+              "jsHeapTotalMB": 19.11
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.15,
+          "fpsStd": 0.02,
+          "frameTimeMs": 16.624,
+          "frameTimeStdMs": 0.005,
+          "cpuWorkMs": 2.447,
+          "rippleCpuMs": 1.303,
+          "rippleCpuStdMs": 0.13,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 4.317,
+          "renderGpuStdMs": 0.202,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 17.44,
+            "jsHeapTotalMB": 18.61
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 256,
+        "sourceCount": 5,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.04,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 57.8,
+            "fpsMax": 62.89,
+            "frameTimeMs": {
+              "mean": 16.655,
+              "std": 0.206,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.55,
+            "rippleCpuMs": {
+              "mean": 0.263,
+              "std": 0.107,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.834,
+              "std": 0.1,
+              "p95": 1.025
+            },
+            "renderCpuDispatchMs": 0.165,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.382,
+              "std": 0.241,
+              "p95": 3.799
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.74,
+              "jsHeapTotalMB": 17.86
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.06,
+            "fpsMin": 58.48,
+            "fpsMax": 62.5,
+            "frameTimeMs": {
+              "mean": 16.652,
+              "std": 0.222,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.543,
+            "rippleCpuMs": {
+              "mean": 0.263,
+              "std": 0.121,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.903,
+              "std": 0.149,
+              "p95": 1.128
+            },
+            "renderCpuDispatchMs": 0.157,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.647,
+              "std": 0.638,
+              "p95": 4.508
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.97,
+              "jsHeapTotalMB": 18.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.06,
+            "fpsMin": 58.14,
+            "fpsMax": 63.69,
+            "frameTimeMs": {
+              "mean": 16.653,
+              "std": 0.222,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.493,
+            "rippleCpuMs": {
+              "mean": 0.245,
+              "std": 0.091,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.837,
+              "std": 0.179,
+              "p95": 1.21
+            },
+            "renderCpuDispatchMs": 0.148,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.705,
+              "std": 0.511,
+              "p95": 4.576
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 17.2,
+              "jsHeapTotalMB": 18.36
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.05,
+          "fpsStd": 0.01,
+          "frameTimeMs": 16.653,
+          "frameTimeStdMs": 0.002,
+          "cpuWorkMs": 0.529,
+          "rippleCpuMs": 0.257,
+          "rippleCpuStdMs": 0.01,
+          "rippleGpuMs": 0.858,
+          "rippleGpuStdMs": 0.039,
+          "renderGpuMs": 3.578,
+          "renderGpuStdMs": 0.172,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 16.74,
+            "jsHeapTotalMB": 17.86
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 256,
+        "sourceCount": 10,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.16,
+            "fpsMeanOfFrames": 60.22,
+            "fpsMin": 57.14,
+            "fpsMax": 72.99,
+            "frameTimeMs": {
+              "mean": 16.622,
+              "std": 0.484,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 2.557,
+            "rippleCpuMs": {
+              "mean": 1.322,
+              "std": 0.459,
+              "p95": 2.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.925,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.655,
+              "std": 0.478,
+              "p95": 5.38
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.45,
+              "jsHeapTotalMB": 19.61
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.18,
+            "fpsMeanOfFrames": 60.24,
+            "fpsMin": 56.82,
+            "fpsMax": 71.43,
+            "frameTimeMs": {
+              "mean": 16.617,
+              "std": 0.484,
+              "p95": 17.3
+            },
+            "cpuWorkMs": 2.398,
+            "rippleCpuMs": {
+              "mean": 1.367,
+              "std": 0.492,
+              "p95": 2.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.775,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.801,
+              "std": 0.907,
+              "p95": 6.628
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 17.93,
+              "jsHeapTotalMB": 19.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.16,
+            "fpsMeanOfFrames": 60.18,
+            "fpsMin": 58.48,
+            "fpsMax": 68.97,
+            "frameTimeMs": {
+              "mean": 16.623,
+              "std": 0.343,
+              "p95": 17
+            },
+            "cpuWorkMs": 2.7,
+            "rippleCpuMs": {
+              "mean": 1.488,
+              "std": 0.367,
+              "p95": 2.1
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.927,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.375,
+              "std": 0.913,
+              "p95": 6.266
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.16,
+              "jsHeapTotalMB": 19.36
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.17,
+          "fpsStd": 0.01,
+          "frameTimeMs": 16.621,
+          "frameTimeStdMs": 0.003,
+          "cpuWorkMs": 2.552,
+          "rippleCpuMs": 1.392,
+          "rippleCpuStdMs": 0.086,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 4.61,
+          "renderGpuStdMs": 0.216,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 18.45,
+            "jsHeapTotalMB": 19.61
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 256,
+        "sourceCount": 10,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.07,
+            "fpsMeanOfFrames": 60.08,
+            "fpsMin": 58.82,
+            "fpsMax": 64.94,
+            "frameTimeMs": {
+              "mean": 16.648,
+              "std": 0.209,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.565,
+            "rippleCpuMs": {
+              "mean": 0.278,
+              "std": 0.09,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.815,
+              "std": 0.257,
+              "p95": 0.937
+            },
+            "renderCpuDispatchMs": 0.177,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.204,
+              "std": 0.172,
+              "p95": 3.531
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 17.03,
+              "jsHeapTotalMB": 18.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.08,
+            "fpsMeanOfFrames": 60.1,
+            "fpsMin": 57.8,
+            "fpsMax": 65.36,
+            "frameTimeMs": {
+              "mean": 16.643,
+              "std": 0.284,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.542,
+            "rippleCpuMs": {
+              "mean": 0.247,
+              "std": 0.095,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.964,
+              "std": 0.331,
+              "p95": 1.183
+            },
+            "renderCpuDispatchMs": 0.157,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.724,
+              "std": 0.478,
+              "p95": 4.508
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 17.3,
+              "jsHeapTotalMB": 18.36
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.06,
+            "fpsMin": 58.48,
+            "fpsMax": 63.69,
+            "frameTimeMs": {
+              "mean": 16.653,
+              "std": 0.207,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.547,
+            "rippleCpuMs": {
+              "mean": 0.26,
+              "std": 0.087,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.893,
+              "std": 0.292,
+              "p95": 1.056
+            },
+            "renderCpuDispatchMs": 0.158,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.421,
+              "std": 0.317,
+              "p95": 3.971
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 17.54,
+              "jsHeapTotalMB": 18.61
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.07,
+          "fpsStd": 0.02,
+          "frameTimeMs": 16.648,
+          "frameTimeStdMs": 0.005,
+          "cpuWorkMs": 0.551,
+          "rippleCpuMs": 0.262,
+          "rippleCpuStdMs": 0.016,
+          "rippleGpuMs": 0.8907,
+          "rippleGpuStdMs": 0.0745,
+          "renderGpuMs": 3.45,
+          "renderGpuStdMs": 0.261,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 17.03,
+            "jsHeapTotalMB": 18.11
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 256,
+        "sourceCount": 25,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.17,
+            "fpsMeanOfFrames": 60.22,
+            "fpsMin": 58.14,
+            "fpsMax": 72.46,
+            "frameTimeMs": {
+              "mean": 16.618,
+              "std": 0.414,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 2.772,
+            "rippleCpuMs": {
+              "mean": 1.58,
+              "std": 0.336,
+              "p95": 2.1
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.942,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.987,
+              "std": 0.429,
+              "p95": 4.568
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.15,
+              "jsHeapTotalMB": 19.36
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.19,
+            "fpsMeanOfFrames": 60.24,
+            "fpsMin": 57.8,
+            "fpsMax": 73.53,
+            "frameTimeMs": {
+              "mean": 16.615,
+              "std": 0.472,
+              "p95": 17
+            },
+            "cpuWorkMs": 2.79,
+            "rippleCpuMs": {
+              "mean": 1.622,
+              "std": 0.445,
+              "p95": 2.3
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.923,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.054,
+              "std": 0.583,
+              "p95": 5.302
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.44,
+              "jsHeapTotalMB": 19.61
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.24,
+            "fpsMeanOfFrames": 60.3,
+            "fpsMin": 56.82,
+            "fpsMax": 72.99,
+            "frameTimeMs": {
+              "mean": 16.6,
+              "std": 0.495,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 2.753,
+            "rippleCpuMs": {
+              "mean": 1.615,
+              "std": 0.356,
+              "p95": 2.1
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.878,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.455,
+              "std": 0.475,
+              "p95": 5.249
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.72,
+              "jsHeapTotalMB": 19.86
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.2,
+          "fpsStd": 0.04,
+          "frameTimeMs": 16.611,
+          "frameTimeStdMs": 0.01,
+          "cpuWorkMs": 2.772,
+          "rippleCpuMs": 1.606,
+          "rippleCpuStdMs": 0.023,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 4.165,
+          "renderGpuStdMs": 0.253,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 18.15,
+            "jsHeapTotalMB": 19.36
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 256,
+        "sourceCount": 25,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.07,
+            "fpsMin": 58.14,
+            "fpsMax": 64.52,
+            "frameTimeMs": {
+              "mean": 16.653,
+              "std": 0.307,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.545,
+            "rippleCpuMs": {
+              "mean": 0.273,
+              "std": 0.112,
+              "p95": 0.5
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.127,
+              "std": 0.543,
+              "p95": 2.305
+            },
+            "renderCpuDispatchMs": 0.158,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.014,
+              "std": 0.721,
+              "p95": 5.141
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 17.66,
+              "jsHeapTotalMB": 18.86
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 55.87,
+            "fpsMax": 64.52,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 0.389,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 0.555,
+            "rippleCpuMs": {
+              "mean": 0.273,
+              "std": 0.107,
+              "p95": 0.5
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.017,
+              "std": 0.158,
+              "p95": 1.246
+            },
+            "renderCpuDispatchMs": 0.172,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.75,
+              "std": 0.556,
+              "p95": 4.841
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 17.93,
+              "jsHeapTotalMB": 19.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.02,
+            "fpsMeanOfFrames": 60.04,
+            "fpsMin": 56.82,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.662,
+              "std": 0.329,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.528,
+            "rippleCpuMs": {
+              "mean": 0.258,
+              "std": 0.105,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 0.946,
+              "std": 0.27,
+              "p95": 1.212
+            },
+            "renderCpuDispatchMs": 0.14,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.515,
+              "std": 0.408,
+              "p95": 4.201
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 16.98,
+              "jsHeapTotalMB": 18.11
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.03,
+          "fpsStd": 0.02,
+          "frameTimeMs": 16.659,
+          "frameTimeStdMs": 0.005,
+          "cpuWorkMs": 0.543,
+          "rippleCpuMs": 0.268,
+          "rippleCpuStdMs": 0.009,
+          "rippleGpuMs": 1.03,
+          "rippleGpuStdMs": 0.0912,
+          "renderGpuMs": 3.76,
+          "renderGpuStdMs": 0.25,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 17.66,
+            "jsHeapTotalMB": 18.86
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 256,
+        "sourceCount": 50,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.24,
+            "fpsMeanOfFrames": 60.33,
+            "fpsMin": 55.87,
+            "fpsMax": 76.92,
+            "frameTimeMs": {
+              "mean": 16.6,
+              "std": 0.615,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 3.063,
+            "rippleCpuMs": {
+              "mean": 1.915,
+              "std": 0.446,
+              "p95": 2.6
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.887,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.552,
+              "std": 0.603,
+              "p95": 5.563
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.69,
+              "jsHeapTotalMB": 19.86
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.22,
+            "fpsMeanOfFrames": 60.31,
+            "fpsMin": 54.05,
+            "fpsMax": 76.34,
+            "frameTimeMs": {
+              "mean": 16.605,
+              "std": 0.601,
+              "p95": 17
+            },
+            "cpuWorkMs": 3.078,
+            "rippleCpuMs": {
+              "mean": 1.948,
+              "std": 0.459,
+              "p95": 2.7
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.885,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.457,
+              "std": 0.661,
+              "p95": 5.767
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.87,
+              "jsHeapTotalMB": 20.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.31,
+            "fpsMeanOfFrames": 60.44,
+            "fpsMin": 56.5,
+            "fpsMax": 84.03,
+            "frameTimeMs": {
+              "mean": 16.582,
+              "std": 0.67,
+              "p95": 17
+            },
+            "cpuWorkMs": 2.87,
+            "rippleCpuMs": {
+              "mean": 1.66,
+              "std": 0.408,
+              "p95": 2.4
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.957,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.344,
+              "std": 0.38,
+              "p95": 5.059
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 19.05,
+              "jsHeapTotalMB": 20.11
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.26,
+          "fpsStd": 0.05,
+          "frameTimeMs": 16.596,
+          "frameTimeStdMs": 0.012,
+          "cpuWorkMs": 3.004,
+          "rippleCpuMs": 1.841,
+          "rippleCpuStdMs": 0.158,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 4.451,
+          "renderGpuStdMs": 0.104,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 18.69,
+            "jsHeapTotalMB": 19.86
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 256,
+        "sourceCount": 50,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.1,
+            "fpsMeanOfFrames": 60.11,
+            "fpsMin": 58.48,
+            "fpsMax": 65.36,
+            "frameTimeMs": {
+              "mean": 16.64,
+              "std": 0.253,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.513,
+            "rippleCpuMs": {
+              "mean": 0.258,
+              "std": 0.118,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.085,
+              "std": 0.272,
+              "p95": 1.331
+            },
+            "renderCpuDispatchMs": 0.152,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.557,
+              "std": 0.43,
+              "p95": 4.213
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 18.64,
+              "jsHeapTotalMB": 19.86
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.09,
+            "fpsMeanOfFrames": 60.11,
+            "fpsMin": 58.14,
+            "fpsMax": 65.79,
+            "frameTimeMs": {
+              "mean": 16.642,
+              "std": 0.286,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.58,
+            "rippleCpuMs": {
+              "mean": 0.29,
+              "std": 0.104,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.085,
+              "std": 0.226,
+              "p95": 1.349
+            },
+            "renderCpuDispatchMs": 0.153,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.742,
+              "std": 0.503,
+              "p95": 4.464
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 18.86,
+              "jsHeapTotalMB": 20.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.06,
+            "fpsMeanOfFrames": 60.09,
+            "fpsMin": 57.47,
+            "fpsMax": 65.36,
+            "frameTimeMs": {
+              "mean": 16.65,
+              "std": 0.347,
+              "p95": 17.2
+            },
+            "cpuWorkMs": 0.537,
+            "rippleCpuMs": {
+              "mean": 0.28,
+              "std": 0.073,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.097,
+              "std": 0.364,
+              "p95": 1.393
+            },
+            "renderCpuDispatchMs": 0.137,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.211,
+              "std": 0.821,
+              "p95": 5.507
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 19.09,
+              "jsHeapTotalMB": 20.11
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.08,
+          "fpsStd": 0.02,
+          "frameTimeMs": 16.644,
+          "frameTimeStdMs": 0.005,
+          "cpuWorkMs": 0.543,
+          "rippleCpuMs": 0.276,
+          "rippleCpuStdMs": 0.016,
+          "rippleGpuMs": 1.089,
+          "rippleGpuStdMs": 0.0069,
+          "renderGpuMs": 3.837,
+          "renderGpuStdMs": 0.337,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 18.64,
+            "jsHeapTotalMB": 19.86
+          }
+        }
+      },
+      {
+        "solverType": "CPU",
+        "gridSize": 256,
+        "sourceCount": 100,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.16,
+            "fpsMeanOfFrames": 60.2,
+            "fpsMin": 57.47,
+            "fpsMax": 72.46,
+            "frameTimeMs": {
+              "mean": 16.623,
+              "std": 0.436,
+              "p95": 17
+            },
+            "cpuWorkMs": 3.297,
+            "rippleCpuMs": {
+              "mean": 2.325,
+              "std": 0.688,
+              "p95": 3.5
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.705,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.142,
+              "std": 0.302,
+              "p95": 4.55
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 18.84,
+              "jsHeapTotalMB": 19.86
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.29,
+            "fpsMeanOfFrames": 60.44,
+            "fpsMin": 56.82,
+            "fpsMax": 86.96,
+            "frameTimeMs": {
+              "mean": 16.587,
+              "std": 0.712,
+              "p95": 17
+            },
+            "cpuWorkMs": 3.388,
+            "rippleCpuMs": {
+              "mean": 2.527,
+              "std": 0.537,
+              "p95": 3.4
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.622,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 4.027,
+              "std": 0.613,
+              "p95": 5.227
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 19.02,
+              "jsHeapTotalMB": 20.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.19,
+            "fpsMeanOfFrames": 60.45,
+            "fpsMin": 47.85,
+            "fpsMax": 80.65,
+            "frameTimeMs": {
+              "mean": 16.613,
+              "std": 1.041,
+              "p95": 17.9
+            },
+            "cpuWorkMs": 4.553,
+            "rippleCpuMs": {
+              "mean": 3.697,
+              "std": 0.738,
+              "p95": 4.9
+            },
+            "rippleGpuMs": null,
+            "renderCpuDispatchMs": 0.632,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.923,
+              "std": 1.428,
+              "p95": 4.076
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "CPU",
+              "rippleHostKB": 768,
+              "rippleGpuKB": 256,
+              "rippleTotalMB": 1,
+              "jsHeapUsedMB": 19.2,
+              "jsHeapTotalMB": 20.36
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.21,
+          "fpsStd": 0.07,
+          "frameTimeMs": 16.608,
+          "frameTimeStdMs": 0.019,
+          "cpuWorkMs": 3.746,
+          "rippleCpuMs": 2.85,
+          "rippleCpuStdMs": 0.741,
+          "rippleGpuMs": null,
+          "rippleGpuStdMs": null,
+          "renderGpuMs": 4.031,
+          "renderGpuStdMs": 0.11,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "CPU",
+            "rippleHostKB": 768,
+            "rippleGpuKB": 256,
+            "rippleTotalMB": 1,
+            "jsHeapUsedMB": 18.84,
+            "jsHeapTotalMB": 19.86
+          }
+        }
+      },
+      {
+        "solverType": "GPU",
+        "gridSize": 256,
+        "sourceCount": 100,
+        "runs": [
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.05,
+            "fpsMin": 58.48,
+            "fpsMax": 62.5,
+            "frameTimeMs": {
+              "mean": 16.653,
+              "std": 0.18,
+              "p95": 16.9
+            },
+            "cpuWorkMs": 0.623,
+            "rippleCpuMs": {
+              "mean": 0.342,
+              "std": 0.129,
+              "p95": 0.6
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.132,
+              "std": 0.277,
+              "p95": 1.328
+            },
+            "renderCpuDispatchMs": 0.142,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.525,
+              "std": 1.091,
+              "p95": 4.025
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 18.08,
+              "jsHeapTotalMB": 19.11
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.1,
+            "fpsMeanOfFrames": 60.24,
+            "fpsMin": 49.26,
+            "fpsMax": 76.92,
+            "frameTimeMs": {
+              "mean": 16.638,
+              "std": 0.774,
+              "p95": 17.1
+            },
+            "cpuWorkMs": 0.642,
+            "rippleCpuMs": {
+              "mean": 0.373,
+              "std": 0.189,
+              "p95": 0.6
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.372,
+              "std": 0.544,
+              "p95": 2.708
+            },
+            "renderCpuDispatchMs": 0.138,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.626,
+              "std": 0.35,
+              "p95": 4.189
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 18.34,
+              "jsHeapTotalMB": 19.61
+            }
+          },
+          {
+            "framesMeasured": 60,
+            "avgFps": 60.05,
+            "fpsMeanOfFrames": 60.06,
+            "fpsMin": 58.48,
+            "fpsMax": 64.1,
+            "frameTimeMs": {
+              "mean": 16.653,
+              "std": 0.235,
+              "p95": 17
+            },
+            "cpuWorkMs": 0.605,
+            "rippleCpuMs": {
+              "mean": 0.332,
+              "std": 0.085,
+              "p95": 0.4
+            },
+            "rippleGpuMs": {
+              "count": 60,
+              "mean": 1.243,
+              "std": 0.185,
+              "p95": 1.486
+            },
+            "renderCpuDispatchMs": 0.147,
+            "renderGpuMs": {
+              "count": 60,
+              "mean": 3.448,
+              "std": 0.369,
+              "p95": 4.136
+            },
+            "memory": {
+              "meshSegments": 256,
+              "vertexCount": 66049,
+              "triangleCount": 131072,
+              "meshGeometryMB": 3.5157,
+              "rippleGridSize": 256,
+              "solverType": "GPU",
+              "rippleHostKB": 0,
+              "rippleGpuKB": 2048,
+              "rippleTotalMB": 2,
+              "jsHeapUsedMB": 18.56,
+              "jsHeapTotalMB": 19.86
+            }
+          }
+        ],
+        "summary": {
+          "avgFps": 60.07,
+          "fpsStd": 0.03,
+          "frameTimeMs": 16.648,
+          "frameTimeStdMs": 0.009,
+          "cpuWorkMs": 0.623,
+          "rippleCpuMs": 0.349,
+          "rippleCpuStdMs": 0.021,
+          "rippleGpuMs": 1.249,
+          "rippleGpuStdMs": 0.1201,
+          "renderGpuMs": 3.533,
+          "renderGpuStdMs": 0.089,
+          "memory": {
+            "meshSegments": 256,
+            "vertexCount": 66049,
+            "triangleCount": 131072,
+            "meshGeometryMB": 3.5157,
+            "rippleGridSize": 256,
+            "solverType": "GPU",
+            "rippleHostKB": 0,
+            "rippleGpuKB": 2048,
+            "rippleTotalMB": 2,
+            "jsHeapUsedMB": 18.08,
+            "jsHeapTotalMB": 19.11
+          }
+        }
+      }
+    ]
+  }
+}
