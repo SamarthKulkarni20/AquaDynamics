@@ -13,7 +13,7 @@ export class NavigationHUD {
     this.root = document.createElement('div'); this.root.className = 'nav-hud';
     this.root.innerHTML = `
       <header class="nav-top nav-panel">
-        <div class="nav-brand"><span class="nav-logo" aria-hidden="true">≋</span><div><strong>OCEAN DYNAMICS</strong><small>MARITIME SIMULATION / V2</small></div></div>
+        <div class="nav-brand"><span class="nav-logo" aria-hidden="true">≋</span><div><strong>AQUADYNAMICS</strong><small>MARITIME SIMULATION / V2</small></div></div>
         <div class="nav-status"><span class="nav-dot"></span><span data-read="status">LIVE</span><span class="nav-sep">/</span><span data-read="fps">— FPS</span><span class="nav-sep">/</span><span data-read="solver">—</span></div>
         <div class="nav-actions"><button data-act="pause">Pause</button><button data-act="advanced" aria-pressed="false">Advanced</button><button data-act="fullscreen">Fullscreen</button><button data-act="hide" title="Hide interface (H)">Hide HUD</button></div>
       </header>

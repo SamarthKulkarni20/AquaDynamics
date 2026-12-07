@@ -1,51 +1,119 @@
-# Interactive Ocean Simulation with Real-Time Ripples
+# AquaDynamics
 
-An undergraduate Computer Graphics research project built with **Three.js**, **custom GLSL shaders (WebGL 2.0)**, **Vite**, **lil-gui**, and **Stats.js**. The application combines multi-component Gerstner ocean waves, physically grounded optical shading, interchangeable **CPU** and **GPU** 2D height-field ripple solvers, a floating boat with 4-point wave buoyancy and wakes, falling rain impacts, a unified storm controller, and automated empirical benchmarking for an IEEE-style research paper.
+**Real-time ocean simulation & maritime laboratory**
 
-## Implemented Features (All Milestones 0–5 Complete)
-- **Base 3D Ocean Scene (Milestone 0)**:
-  - Full-viewport `WebGLRenderer` (`ACESFilmicToneMapping`, `SRGBColorSpace`, capped `pixelRatio <= 2`), `PerspectiveCamera` + damped `OrbitControls`, `Stats.js` HUD, Preetham `Sky` dome, directional/hemisphere lights, and configurable `400 m × 400 m` ocean mesh (`64`–`512` segments).
-- **Gerstner Wave Engine & Realistic Shading (Milestones 1–2)**:
-  - 4 configurable directional Gerstner swells with loop-guard clamping, tangent cross-product analytic normals, Jacobian crest compression, and a live `Sine` vs. `Gerstner` mode toggle ([GerstnerWaves.js](file:///c:/Users/user/Desktop/OceanSimulation/src/water/GerstnerWaves.js), [water.vert.glsl](file:///c:/Users/user/Desktop/OceanSimulation/src/water/shaders/water.vert.glsl)).
-  - Schlick Fresnel reflection ($F_0 = 0.02$), HDR layer-1 `CubeCamera` sky reflections, GGX microfacet specular glints, empirical crest subsurface scattering, distance-faded micro-wave detail, Jacobian crest foam, and cubemap-matched horizon fog ([water.frag.glsl](file:///c:/Users/user/Desktop/OceanSimulation/src/water/shaders/water.frag.glsl)).
-- **Interactive CPU & GPU Ripple Solvers (Milestones 3 & 4.1)**:
-  - Interchangeable solvers behind [RippleSolver.js](file:///c:/Users/user/Desktop/OceanSimulation/src/water/ripples/RippleSolver.js) supporting `64, 128, 256, 512, 1024` grids and runtime `CPU / GPU` switching (clean state reset on switch):
-    - [CPURippleSolver.js](file:///c:/Users/user/Desktop/OceanSimulation/src/water/ripples/CPURippleSolver.js): `Float32Array` ping-pong solver with `RGBA8` [RippleTexture.js](file:///c:/Users/user/Desktop/OceanSimulation/src/water/ripples/RippleTexture.js) staging.
-    - [GPURippleSolver.js](file:///c:/Users/user/Desktop/OceanSimulation/src/water/ripples/GPURippleSolver.js): Ping-pong `WebGLRenderTarget` (`FloatType RGBA32F` / `HalfFloatType`) with 16-impulse shader batching and zero per-frame readbacks.
-  - Mouse raycasting over the centered `200 m × 200 m` domain (`click` drops a ripple; `Shift + drag` paints wakes without blocking `OrbitControls`).
-- **Floating Boat, Wakes, Rain & Storm Intensity (Milestones 4.2–4.4)**:
-  - [Boat.js](file:///c:/Users/user/Desktop/OceanSimulation/src/objects/Boat.js): Procedural `THREE.Group` vessel with 4-point Gerstner sampling (`bow`, `stern`, `port`, `starboard`), smoothed heave/pitch/roll buoyancy, autopilot figure-8 patrol + `WASD`/Arrow controls, and stern wakes.
-  - [Rain.js](file:///c:/Users/user/Desktop/OceanSimulation/src/objects/Rain.js): `2,800` pre-allocated vertical-streak `THREE.Points` with `setDrawRange()`, `y <= 0` impact detection, velocity-scaled impulse amplitudes, and throttled emission (`<= 12/frame`).
-  - [Weather.js](file:///c:/Users/user/Desktop/OceanSimulation/src/environment/Weather.js): Unified `Storm Intensity` (`0..1`) slider coordinating waves, foam, micro-detail, rain, boat speed/wakes, atmosphere, lighting, and exposure while preserving independent manual sliders.
-- **Performance Evaluation & Research Package (Milestone 5)**:
-  - [PerformanceLogger.js](file:///c:/Users/user/Desktop/OceanSimulation/src/utils/PerformanceLogger.js): Non-blocking WebGL 2.0 `EXT_disjoint_timer_query_webgl2` profiling, host/GPU memory accounting, and automated 3-trial A–E runner (`Research Benchmarks -> Run All Experiments (JSON)`).
-  - Controlled experiment datasets (`benchmarks/ocean_benchmark_results.json`, `benchmarks/tables/*.csv`), 300-DPI charts & Chrome comparison figures (`paper/figures/`), IEEE-style paper ([paper/RESEARCH_PAPER.md](file:///c:/Users/user/Desktop/OceanSimulation/paper/RESEARCH_PAPER.md)), and live presentation script ([DEMO_SCRIPT.md](file:///c:/Users/user/Desktop/OceanSimulation/DEMO_SCRIPT.md)).
+![Version](https://img.shields.io/badge/version-2.0.2-167b91) ![Graphics](https://img.shields.io/badge/graphics-WebGL%202.0-167b91) ![Language](https://img.shields.io/badge/language-JavaScript-F7DF1E)
 
-## Controls Summary
-- **Left-drag**: Orbit camera (`OrbitControls`)
-- **Right-drag / Scroll**: Pan / zoom camera
-- **Left-click on water**: Spawn circular ripple
-- **Shift + Left-drag on water**: Paint continuous wake ripples
-- **W / S or Up / Down**: Boat forward / reverse throttle (auto-disengages Autopilot)
-- **A / D or Left / Right**: Boat port / starboard rudder steering
+A browser-based computer graphics project combining interactive ocean rendering, yacht navigation and experimental wave physics. Built with Three.js, custom GLSL shaders and Vite, AquaDynamics integrates analytical Gerstner swells with interchangeable CPU/GPU height-field ripple solvers.
 
-## Installation & Running
+> Undergraduate engineering research prototype. The water and vessel models are simplified and are not intended for operational maritime navigation or engineering certification.
+
+## Explore the simulation
+
+| Scenario | Experience |
+| --- | --- |
+| Free exploration | Navigate the yacht, offshore lighthouse and floating objects. |
+| Storm navigation | Pilot through rough seas, rain, foam and lightning. |
+| Wave laboratory | Generate disturbances, inspect ripple heatmaps, monitor probes and export CSV measurements. |
+| Cinematic cruise | Observe an automated yacht cruise with the HUD hidden. |
+
+## Features
+
+- **Ocean rendering:** four directional Gerstner waves, analytical normals, Fresnel reflection, GGX highlights, procedural foam and sky reflections.
+- **Interactive wave physics:** CPU and GPU solvers, configurable 64–1024 grids, pointer disturbances, Physical and Legacy wave models, adjustable wave speed and absorbing edge layers.
+- **Maritime simulation:** procedural motor yacht, working helm instruments, manual controls, autopilot, four-point buoyancy, directional wake and fading surface foam.
+- **Object interaction:** floating buoys, barrels, crates and driftwood respond to waves and ripples; simplified yacht–object contact and lighthouse collision detection.
+- **Environment:** offshore rotating beacon, dynamic time of day, night sky, storms, rain, lightning and underwater camera with approximate caustics.
+- **Scientific tools:** two wave probes, live elevation plots, signed ripple heatmap, controlled disturbance experiments, CSV export and legacy benchmark tooling.
+- **Interface:** six camera modes, live navigation telemetry, weather presets, launch scenarios and adaptive graphics quality.
+
+## Getting started
+
+Use a desktop browser with hardware-accelerated WebGL 2.0 and a compatible Node.js release (22.12+ in the Node 22 series, or a newer supported release). The project does not require a database, API keys or a backend server.
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
+git clone https://github.com/SamarthKulkarni20/AquaDynamics.git
+cd AquaDynamics
+npm ci
 npm run dev
-
-# Build production bundle
-npm run build
 ```
 
-Open the Vite local URL (typically `http://localhost:5173/`) in Google Chrome.
+Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-## Research Deliverables
-- **Research Paper**: [paper/RESEARCH_PAPER.md](file:///c:/Users/user/Desktop/OceanSimulation/paper/RESEARCH_PAPER.md)
-- **Live Demo Script**: [DEMO_SCRIPT.md](file:///c:/Users/user/Desktop/OceanSimulation/DEMO_SCRIPT.md)
-- **Raw Benchmark Telemetry & CSVs**: [ocean_benchmark_results.json](file:///c:/Users/user/Desktop/OceanSimulation/benchmarks/ocean_benchmark_results.json) and `benchmarks/tables/`
-- **Project Documentation**: [PROJECT_GUIDE.md](file:///c:/Users/user/Desktop/OceanSimulation/PROJECT_GUIDE.md), [DEVELOPMENT_LOG.md](file:///c:/Users/user/Desktop/OceanSimulation/DEVELOPMENT_LOG.md)
+For a production build and local preview:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| W / S or Up / Down | Forward / reverse throttle |
+| A / D or Left / Right | Steering |
+| 1–6 | Orbit, cockpit, chase, aerial, cinematic, underwater |
+| C | Cycle cameras |
+| Right mouse drag (cockpit) | Look around |
+| R | Recenter cockpit view |
+| Left-click water | Create a ripple |
+| Shift + left-drag | Paint ripple trail |
+| H | Hide / show HUD |
+| L | Open / close Wave Lab |
+| M | Simulation modes and graphics quality |
+
+Use the Advanced panel for solver selection, mesh resolution, wave parameters and benchmark controls. Scenario presets reset the vessel, wake and ripple state; they do not change the selected solver or physics model.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Input and scenario menu] --> B[Simulation loop]
+    B --> C[Gerstner wave model]
+    B --> D[CPU or GPU ripple solver]
+    C --> E[Water vertex and fragment shaders]
+    D --> E
+    C --> F[Surface sampler]
+    D --> F
+    F --> G[Yacht and floating objects]
+    G --> H[Contact and wake effects]
+    H --> D
+    B --> I[Atmosphere and rain]
+    I --> E
+    F --> J[Wave Lab and telemetry]
+    E --> K[WebGL renderer]
+    G --> K
+    I --> K
+```
+
+```text
+src/
+  core/          Rendering, camera, frame loop and adaptive quality
+  environment/   Sky, weather, atmosphere and underwater view
+  objects/       Yacht, lighthouse, floating props, collisions and wakes
+  water/         Gerstner waves, surface sampling, shaders and ripple solvers
+  ui/            Navigation HUD, simulation menu, Wave Lab and controls
+  utils/         Performance benchmarking
+public/          Static assets and favicon
+```
+
+## Research and reproducibility
+
+The original research manuscript evaluates the hybrid Gerstner/height-field architecture and CPU/GPU performance. V2 extends that prototype with world-space ripple propagation speed, absorbing boundaries and one-way ripple-driven object motion. Legacy mode is retained for the original recurrence, but reproducing the original benchmark results should use the original V1 source and hardware configuration. Do not interpret V1 benchmark results as measurements of V2.
+
+The current model is a linear two-dimensional height field, not a full Navier–Stokes simulation. CPU buoyancy samples the height field directly; GPU buoyancy uses throttled snapshots, with possible sampling latency and performance overhead. The wake, atmospheric optics, underwater effects and contact geometry are approximations. Collision forces are not fully coupled back into vessel motion. GPU features depend on browser and graphics-driver support.
+
+Start with the [project guide](PROJECT_GUIDE.md) and [development log](DEVELOPMENT_LOG.md) for historical V1 implementation details. See [V2 notes](docs/V2_NOTES.md) for the extended system and evaluation checklist.
+
+## Deployment
+
+Deploy as a Vite application using Vercel: root directory is the repository root, build command is `npm run build`, output directory is `dist`, and no environment variables are required for the simulation itself. Choose a supported Node version compatible with Vite. Test the production URL on a WebGL 2.0-capable desktop browser.
+
+## Screenshots
+
+See [the screenshot guide](docs/screenshots/README.md) for suggested captures of the current release.
+
+## Project information
+
+Developed as a Computer Graphics project at RV Institute of Technology and Management. The repository contains the source code and historical development documentation. Research publication status is not implied by this repository.
